@@ -653,22 +653,41 @@
   <!-- FIREBASE SDK + APPLICATION LOGIC                                      -->
   <!-- ===================================================================== -->
   <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      getDocs,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
     // =========================================================================
     // 0. FIREBASE INITIALIZATION (PROJECT: reading-assignment-345f7)
     // =========================================================================
     const firebaseConfig = {
-      apiKey: "AIzaSyDIGFBmXteBqS38p8kdHce_T-5Npo4Mdfw",
-      authDomain: "reading-assignment-345f7.firebaseapp.com",
-      projectId: "reading-assignment-345f7",
-      storageBucket: "reading-assignment-345f7.firebasestorage.app",
-      messagingSenderId: "638296447515",
-      appId: "1:638296447515:web:4554fe53c68fca984ff6be",
-      measurementId: "G-S6QK5K2NH0"
-    };
+  apiKey: "AIzaSyBQ1AsQBPl-dQz2SEpawnk9mjQ52qZgQ-w",
+  authDomain: "reading-assignment-88b31.firebaseapp.com",
+  projectId: "reading-assignment-88b31",
+  storageBucket: "reading-assignment-88b31.firebasestorage.app",
+  messagingSenderId: "1052543428783",
+  appId: "1:1052543428783:web:67cca0d60af35fe3f3cc5a",
+  measurementId: "G-JTP1W15DD5"
+};
 
     let db = null;
     let leaderboardRef = null;
-    let firestoreOps = null;
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      leaderboardRef = collection(db, 'heading_matching_leaderboard');
+    } catch (initError) {
+      console.error('Firebase initialization failed:', initError);
+    }
 
     // =========================================================================
     // 1. ALL 6 PASSAGES, HEADINGS, CORRECT KEYS & DETAILED REASONING (37 Qs)
@@ -1180,59 +1199,44 @@
       }
     }
 
-    // Load cached entries first, then connect to Firebase Cloud Firestore asynchronously
+    // Initialize with cached entries first, then subscribe to live Firestore updates
     state.leaderboardEntries = loadLocalCache();
 
-    async function initFirebaseLeaderboard() {
-      try {
-        const [{ initializeApp }, firestoreModule] = await Promise.all([
-          import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
-          import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js')
-        ]);
-
-        const app = initializeApp(firebaseConfig);
-        db = firestoreModule.getFirestore(app);
-        leaderboardRef = firestoreModule.collection(db, 'heading_matching_leaderboard');
-        firestoreOps = firestoreModule;
-
-        firestoreOps.onSnapshot(
-          leaderboardRef,
-          (snapshot) => {
-            const cloudEntries = [];
-            snapshot.forEach((docSnap) => {
-              const data = docSnap.data();
-              cloudEntries.push({
-                id: docSnap.id,
-                name: data.name || 'Student',
-                className: data.className || data.studentClass || '',
-                mode: data.mode || 'all',
-                modeLabel: data.modeLabel || MODE_LABELS[data.mode] || 'All Passages',
-                score: Number(data.score ?? 0),
-                total: Number(data.total ?? 37),
-                accuracy: Number(data.accuracy ?? 0),
-                tabSwitches: Number(data.tabSwitches ?? 0),
-                elapsedSeconds: Number(data.elapsedSeconds ?? 0)
-              });
+    if (leaderboardRef) {
+      onSnapshot(
+        leaderboardRef,
+        (snapshot) => {
+          const cloudEntries = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            cloudEntries.push({
+              id: docSnap.id,
+              name: data.name || 'Student',
+              className: data.className || data.studentClass || '',
+              mode: data.mode || 'all',
+              modeLabel: data.modeLabel || MODE_LABELS[data.mode] || 'All Passages',
+              score: Number(data.score ?? 0),
+              total: Number(data.total ?? 37),
+              accuracy: Number(data.accuracy ?? 0),
+              tabSwitches: Number(data.tabSwitches ?? 0),
+              elapsedSeconds: Number(data.elapsedSeconds ?? 0)
             });
+          });
 
-            state.leaderboardEntries = cloudEntries;
-            saveLocalCache(cloudEntries);
-            updateCloudStatusIndicators(true, 'Live Cloud Sync');
-            refreshVisibleLeaderboards();
-          },
-          (error) => {
-            console.warn('Firestore snapshot listener error:', error);
-            updateCloudStatusIndicators(false, 'Offline / Rules Pending');
-            refreshVisibleLeaderboards();
-          }
-        );
-      } catch (initError) {
-        console.error('Firebase initialization failed:', initError);
-        updateCloudStatusIndicators(false, 'Local Cache');
-      }
+          state.leaderboardEntries = cloudEntries;
+          saveLocalCache(cloudEntries);
+          updateCloudStatusIndicators(true, 'Live Cloud Sync');
+          refreshVisibleLeaderboards();
+        },
+        (error) => {
+          console.warn('Firestore snapshot listener error:', error);
+          updateCloudStatusIndicators(false, 'Offline / Rules Pending');
+          refreshVisibleLeaderboards();
+        }
+      );
+    } else {
+      updateCloudStatusIndicators(false, 'Local Cache');
     }
-
-    initFirebaseLeaderboard();
 
     // =========================================================================
     // 4. TAB SWITCH & WINDOW DEPARTURE TRACKER (DEBOUNCED)
@@ -1393,11 +1397,11 @@
         timestamp: new Date().toISOString()
       };
 
-      if (leaderboardRef && firestoreOps) {
+      if (leaderboardRef) {
         try {
-          const docRef = await firestoreOps.addDoc(leaderboardRef, {
+          const docRef = await addDoc(leaderboardRef, {
             ...recordData,
-            createdAt: firestoreOps.serverTimestamp()
+            createdAt: serverTimestamp()
           });
           state.latestResultId = docRef.id;
           if (syncPill) {
@@ -2039,12 +2043,12 @@
       document.getElementById('clearConfirmOverlay').classList.add('hidden');
       saveLocalCache([]);
 
-      if (leaderboardRef && db && firestoreOps) {
+      if (leaderboardRef && db) {
         try {
-          const snap = await firestoreOps.getDocs(leaderboardRef);
+          const snap = await getDocs(leaderboardRef);
           const deletions = [];
           snap.forEach((docItem) => {
-            deletions.push(firestoreOps.deleteDoc(firestoreOps.doc(db, 'heading_matching_leaderboard', docItem.id)));
+            deletions.push(deleteDoc(doc(db, 'heading_matching_leaderboard', docItem.id)));
           });
           await Promise.all(deletions);
           state.leaderboardEntries = [];
