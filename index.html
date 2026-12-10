@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Heading &amp; Matching Exercise</title>
+  <title>Reading Comprehension Exam</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -114,7 +114,7 @@
           Window Departure Recorded
         </h2>
         <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          You left the exercise tab or window. This action has been recorded and will be synced to your final results and live class leaderboard.
+          You left the exam tab or window. This action has been recorded and will be synced to your final results and live class leaderboard.
         </p>
       </div>
       <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
@@ -123,7 +123,7 @@
       </div>
       <button type="button" id="dismissTabWarningBtn"
               class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm active:scale-[0.99] transition">
-        Return to Exercise
+        Return to Exam
       </button>
     </div>
   </div>
@@ -155,14 +155,14 @@
       <!-- Left: App Title & Student Pill -->
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
-          HM
+          RE
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate text-slate-900 dark:text-white">
-            Heading &amp; Matching Exercise
+            Reading Comprehension Exam
           </h1>
           <p id="headerStudentBadge" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
-            Student Assessment &bull; 6 Passages (37 Questions)
+            Student Assessment &bull; 3 Parts (15 Questions)
           </p>
         </div>
       </div>
@@ -228,7 +228,7 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: LANDING PAGE (STUDENT REGISTRATION & LEVEL SELECTION)         -->
+  <!-- VIEW 1: LANDING PAGE (STUDENT REGISTRATION & EXAM SECTION SELECTION)  -->
   <!-- ===================================================================== -->
   <section id="landingView" class="max-w-2xl mx-auto px-4 py-6 sm:py-10 space-y-6">
     <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
@@ -236,7 +236,7 @@
       <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-7 text-white">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/15 backdrop-blur-sm">
-            IELTS / Academic Reading Practice
+            Intermediate Reading &bull; Accessible Vocabulary
           </span>
           <span id="firebaseStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 text-white">
             <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
@@ -244,10 +244,10 @@
           </span>
         </div>
         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-          Heading &amp; Matching Exercise
+          Reading Comprehension Exam
         </h2>
         <p class="mt-1.5 text-xs sm:text-sm text-indigo-100 leading-relaxed">
-          Match each paragraph (<span class="font-semibold text-white">A–H</span>) with the Roman numeral heading (<span class="font-semibold text-white">i–xiii</span>) that best summarizes its main idea while avoiding keyword distractors.
+          Complete all three reading skills sections: <span class="font-semibold text-white">Analyzing Text Categories</span> (5 passages), <span class="font-semibold text-white">Identifying Topic Sentences</span> (4 paragraphs), and <span class="font-semibold text-white">Heading &amp; Matching</span> (6 paragraphs).
         </p>
       </div>
 
@@ -273,7 +273,7 @@
               Class / Grade <span class="text-rose-500">*</span>
             </label>
             <input type="text" id="studentClassInput" required
-                   placeholder="e.g., Grade 11A or IELTS Prep"
+                   placeholder="e.g., Grade 11A or Intermediate B"
                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
             <p id="classErrorMsg" class="hidden mt-1 text-xs font-semibold text-rose-600 dark:text-rose-400">
               Please enter your class or grade.
@@ -281,54 +281,54 @@
           </div>
         </div>
 
-        <!-- Exercise Level Selection -->
+        <!-- Exam Section Selection -->
         <div>
           <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
-            Select Exercise Level
+            Select Exam Section
           </span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label="Select Exercise Level">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label="Select Exam Section">
             <label class="mode-option cursor-pointer flex items-center justify-between p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 transition">
               <div class="flex items-center gap-3">
                 <input type="radio" name="quizMode" value="all" checked class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
                 <div>
-                  <div class="text-sm font-bold text-slate-900 dark:text-white">All Passages</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Passages 1–6</div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">Full Exam</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Parts 1–3 Complete</div>
                 </div>
               </div>
-              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white">37 Qs</span>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white">15 Qs</span>
             </label>
 
             <label class="mode-option cursor-pointer flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
               <div class="flex items-center gap-3">
-                <input type="radio" name="quizMode" value="basic" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
+                <input type="radio" name="quizMode" value="part1" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
                 <div>
-                  <div class="text-sm font-bold text-slate-900 dark:text-white">Basic Level</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Passages 1–3</div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">Part 1: Categories</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">5 Texts (A–H)</div>
                 </div>
               </div>
-              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">15 Qs</span>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">5 Qs</span>
             </label>
 
             <label class="mode-option cursor-pointer flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
               <div class="flex items-center gap-3">
-                <input type="radio" name="quizMode" value="medium" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
+                <input type="radio" name="quizMode" value="part2" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
                 <div>
-                  <div class="text-sm font-bold text-slate-900 dark:text-white">Medium Level</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Passages 4–5</div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">Part 2: Topic Sentence</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">4 Paragraphs (1–10)</div>
                 </div>
               </div>
-              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">14 Qs</span>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">4 Qs</span>
             </label>
 
             <label class="mode-option cursor-pointer flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
               <div class="flex items-center gap-3">
-                <input type="radio" name="quizMode" value="hard" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
+                <input type="radio" name="quizMode" value="part3" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
                 <div>
-                  <div class="text-sm font-bold text-slate-900 dark:text-white">Hard Level</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Passage 6</div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">Part 3: Headings</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">6 Paragraphs (i–xii)</div>
                 </div>
               </div>
-              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">8 Qs</span>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">6 Qs</span>
             </label>
           </div>
         </div>
@@ -341,7 +341,7 @@
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
           </svg>
           <div class="text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
-            <strong class="font-bold">Academic Integrity Notice:</strong> Switching browser tabs or leaving this window during the exercise is automatically monitored and counted. Your final tab-switch count will be synced to your results card and live class leaderboard.
+            <strong class="font-bold">Academic Integrity Notice:</strong> Switching browser tabs or leaving this window during the exam is automatically monitored and counted. Your final tab-switch count will be synced to your results card and live class leaderboard.
           </div>
         </div>
 
@@ -349,7 +349,7 @@
         <div class="pt-1 flex flex-col sm:flex-row gap-3">
           <button type="submit"
                   class="flex-1 py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-md shadow-indigo-600/20 active:scale-[0.99] transition flex items-center justify-center gap-2">
-            <span>Start Exercise</span>
+            <span>Start Exam</span>
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M5 12h14m-6-6 6 6-6 6"></path>
             </svg>
@@ -383,94 +383,94 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: ACTIVE INTERACTIVE QUIZ SCREEN                                -->
+  <!-- VIEW 2: ACTIVE INTERACTIVE EXAM SCREEN                                -->
   <!-- ===================================================================== -->
   <section id="quizView" class="hidden max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
-    <!-- Top Progress & Passage Navigator Strip -->
+    <!-- Top Progress & Section Navigator Strip -->
     <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2">
           <span id="quizLevelPill" class="px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
-            BASIC LEVEL
+            PART 1
           </span>
           <span id="quizProgressText" class="font-bold text-slate-700 dark:text-slate-200">
-            Passage 1 of 6
+            Section 1 of 3
           </span>
         </div>
 
         <div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 font-semibold">
-          <span>Answered: <strong id="answeredCountText" class="text-slate-900 dark:text-white">0/37</strong></span>
+          <span>Answered: <strong id="answeredCountText" class="text-slate-900 dark:text-white">0/15</strong></span>
           <span>Time: <strong id="quizTimerText" class="font-mono text-slate-900 dark:text-white">00:00</strong></span>
         </div>
       </div>
 
       <!-- Visual Progress Bar -->
       <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-        <div id="quizProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 16.66%"></div>
+        <div id="quizProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 33.33%"></div>
       </div>
 
-      <!-- Horizontal Touch Passage Pills -->
+      <!-- Horizontal Touch Section Pills -->
       <div id="passageNavPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
         <!-- Populated dynamically -->
       </div>
     </div>
 
-    <!-- Main Split-Screen Container (Paragraphs Left, Headings Bank Right in Landscape/Desktop) -->
+    <!-- Main Split-Screen Container (Passages Left, Options Bank Right in Landscape/Desktop) -->
     <div class="quiz-split-grid space-y-4 md:space-y-0">
-      <!-- Left Pane: Passage Paragraphs -->
+      <!-- Left Pane: Section Passages / Paragraphs -->
       <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
           <h2 id="quizPassageTitle" class="text-base sm:text-xl font-extrabold text-indigo-600 dark:text-indigo-400">
-            Exercise 1: The Benefits of Walking
+            Part 1: Analyzing Text Categories
           </h2>
           <span id="quizParagraphCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-            5 Paragraphs (A–E)
+            5 Passages (Text 1–5)
           </span>
         </div>
 
-        <div id="quizPassageInstructions" class="hidden p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/70 text-xs text-indigo-950 dark:text-indigo-200 leading-relaxed">
+        <div id="quizPassageInstructions" class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/70 text-xs text-indigo-950 dark:text-indigo-200 leading-relaxed">
         </div>
 
-        <p class="text-xs text-slate-500 dark:text-slate-400 italic">
-          Tap any paragraph card to highlight it, then click a heading from the <strong>List of Headings</strong> (or pick directly from the paragraph's dropdown).
+        <p id="quizHelperHint" class="text-xs text-slate-500 dark:text-slate-400 italic">
+          Tap any item card to highlight it, then click an option from the <strong>Options Bank</strong> on the right (or choose directly from the card's dropdown).
         </p>
 
         <div id="quizParagraphCardsList" class="space-y-4">
-          <!-- Paragraph cards (A, B, C...) injected here -->
+          <!-- Question cards injected here -->
         </div>
       </article>
 
-      <!-- Right Pane: Sticky List of Headings Bank & Navigation -->
+      <!-- Right Pane: Sticky Options Bank & Navigation -->
       <aside class="quiz-controls-pane rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
-              List of Headings
+            <span id="bankSubHeader" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
+              List of Categories
             </span>
             <h3 id="activeParagraphPrompt" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">
-              Assigning to Paragraph (A)
+              Assigning to Text 1
             </h3>
           </div>
           <span id="passageMatchedBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">
-            0 / 5 Matched
+            0 / 5 Answered
           </span>
         </div>
 
-        <!-- Clickable Headings Bank -->
+        <!-- Clickable Options Bank -->
         <div id="headingsBankList" class="space-y-2">
-          <!-- Roman numeral headings (i..xiii) injected here -->
+          <!-- Options injected here -->
         </div>
 
         <!-- Prev / Next / Finish Controls -->
         <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
           <button type="button" id="prevPassageBtn"
                   class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none active:scale-95 transition">
-            &larr; Prev Passage
+            &larr; Prev Part
           </button>
 
           <button type="button" id="nextPassageBtn"
                   class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm active:scale-95 transition">
-            Next Passage &rarr;
+            Next Part &rarr;
           </button>
 
           <button type="button" id="finishQuizBtn"
@@ -509,7 +509,7 @@
             Student Name
           </h2>
           <p id="resStudentMeta" class="text-xs sm:text-sm text-indigo-200 mt-0.5">
-            Class: Grade 11A &bull; Mode: All Passages (37 Questions)
+            Class: Grade 11A &bull; Mode: Full Exam (15 Questions)
           </p>
         </div>
 
@@ -528,7 +528,7 @@
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
           <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Final Score</div>
           <div id="resScoreValue" class="mt-1 text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">
-            0 / 37
+            0 / 15
           </div>
         </div>
 
@@ -562,7 +562,7 @@
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
             <path d="M3 3v5h5"></path>
           </svg>
-          <span>Restart Exercise (Same Student)</span>
+          <span>Restart Exam (Same Student)</span>
         </button>
 
         <button type="button" id="newStudentBtn"
@@ -621,7 +621,7 @@
             Key Answer &amp; Detailed Reasoning
           </h3>
           <p class="text-xs text-slate-500 dark:text-slate-400">
-            Compare your matched heading against the verified Roman numeral heading and review the explanation.
+            Compare your selected answers against the verified answer key and review the explanation for each question.
           </p>
         </div>
 
@@ -633,7 +633,7 @@
           </button>
           <button type="button" data-review-filter="all"
                   class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
-            All 6 Passages (37 Qs)
+            All 3 Parts (15 Qs)
           </button>
           <button type="button" data-review-filter="missed"
                   class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
@@ -643,7 +643,7 @@
       </div>
 
       <div id="resultsReviewList" class="space-y-6">
-        <!-- Full passage reviews with matched headings + reasoning injected here -->
+        <!-- Full exam reviews with answers + reasoning injected here -->
       </div>
     </div>
 
@@ -666,17 +666,17 @@
     } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
     // =========================================================================
-    // 0. FIREBASE INITIALIZATION (PROJECT: reading-assignment-345f7)
+    // 0. FIREBASE INITIALIZATION
     // =========================================================================
     const firebaseConfig = {
-  apiKey: "AIzaSyBQ1AsQBPl-dQz2SEpawnk9mjQ52qZgQ-w",
-  authDomain: "reading-assignment-88b31.firebaseapp.com",
-  projectId: "reading-assignment-88b31",
-  storageBucket: "reading-assignment-88b31.firebasestorage.app",
-  messagingSenderId: "1052543428783",
-  appId: "1:1052543428783:web:67cca0d60af35fe3f3cc5a",
-  measurementId: "G-JTP1W15DD5"
-};
+      apiKey: "AIzaSyBQ1AsQBPl-dQz2SEpawnk9mjQ52qZgQ-w",
+      authDomain: "reading-assignment-88b31.firebaseapp.com",
+      projectId: "reading-assignment-88b31",
+      storageBucket: "reading-assignment-88b31.firebasestorage.app",
+      messagingSenderId: "1052543428783",
+      appId: "1:1052543428783:web:67cca0d60af35fe3f3cc5a",
+      measurementId: "G-JTP1W15DD5"
+    };
 
     let db = null;
     let leaderboardRef = null;
@@ -684,385 +684,312 @@
     try {
       const app = initializeApp(firebaseConfig);
       db = getFirestore(app);
-      leaderboardRef = collection(db, 'heading_matching_leaderboard');
+      leaderboardRef = collection(db, 'reading_exam_leaderboard');
     } catch (initError) {
       console.error('Firebase initialization failed:', initError);
     }
 
     // =========================================================================
-    // 1. ALL 6 PASSAGES, HEADINGS, CORRECT KEYS & DETAILED REASONING (37 Qs)
+    // 1. EXAM SECTIONS DATA: PART 1 (5 Qs), PART 2 (4 Qs), PART 3 (6 Qs)
     // =========================================================================
-    const PASSAGES = [
-      // PASSAGE 1 (Basic Level - 5 Qs)
+    const EXAM_SECTIONS = [
+      // -----------------------------------------------------------------------
+      // PART 1: ANALYZING TEXT CATEGORIES (5 Passages x 4 Paragraphs = 5 Qs)
+      // -----------------------------------------------------------------------
       {
         id: 1,
-        level: 'basic',
-        levelLabel: 'Basic Level',
-        title: 'Exercise 1: The Benefits of Walking',
-        instructions: '',
-        paragraphs: [
-          {
-            label: 'A',
-            text: 'Walking is one of the easiest ways to improve your physical well-being. Unlike many modern fitness trends, it does not require a gym membership or any special equipment. Almost anyone, regardless of their current fitness level, can step outside and begin moving. This makes it a highly accessible activity for people of all ages.',
-            correctHeading: 'viii',
-            reasoning: 'Paragraph A emphasizes that walking requires no gym membership or special equipment ("expensive gear") and is accessible to everyone (unlike distractor i).'
-          },
-          {
-            label: 'B',
-            text: 'Moving your body regularly provides excellent physical health benefits. A daily walk strengthens the heart muscles and improves blood circulation. Over time, those who walk frequently will notice a significant increase in their overall stamina, allowing them to go further distances without feeling exhausted.',
-            correctHeading: 'iii',
-            reasoning: 'Paragraph B explains that daily walking strengthens heart muscles, improves circulation, and increases stamina ("cardiovascular endurance") over time.'
-          },
-          {
-            label: 'C',
-            text: 'Beyond the physical advantages, taking a stroll outdoors is excellent for mental health. Being in nature and breathing fresh air clears the mind after a long day of work. Medical professionals often recommend a short walk to patients who suffer from daily stress, as the rhythmic movement helps to calm the nervous system.',
-            correctHeading: 'v',
-            reasoning: 'Paragraph C highlights mental health benefits, noting that outdoor walks clear the mind ("refreshes the brain") and calm the nervous system ("lowers anxiety").'
-          },
-          {
-            label: 'D',
-            text: 'Walking can also serve as a wonderful social activity. Many people enjoy exploring their neighborhoods with friends, family members, or even their pets. Having active companions makes the time pass much faster and turns a standard exercise routine into a fun, shared experience.',
-            correctHeading: 'vi',
-            reasoning: 'Paragraph D focuses on walking with friends, family, or pets ("partners"), making exercise a fun, shared experience (unlike extreme distractor vii).'
-          },
-          {
-            label: 'E',
-            text: 'Finally, choosing to walk short distances instead of driving has a positive impact on the environment. Cars produce a large amount of exhaust that harms the air quality in our cities. By leaving the car at home and traveling on foot, we actively reduce harmful pollution and keep our communities cleaner.',
-            correctHeading: 'ii',
-            reasoning: 'Paragraph E explains that leaving the car at home and walking ("travel on foot") reduces exhaust and air pollution ("harmful emissions") in cities.'
-          }
+        modeKey: 'part1',
+        partBadge: 'Part 1',
+        shortNavLabel: 'Part 1: Categories',
+        title: 'Part 1: Analyzing Text Categories',
+        countBadgeText: '5 Passages (4 Paragraphs Each)',
+        instructions: 'Read the five passages below. Each passage uses a specific organizational pattern to present its ideas. Choose the correct text category from the List of Categories (A–H) for each passage. (Three categories will not be used.)',
+        bankSubHeader: 'List of Categories (A–H)',
+        uniqueOptions: false,
+        options: [
+          { code: 'A', text: 'Cause and Effect' },
+          { code: 'B', text: 'Chronological Order' },
+          { code: 'C', text: 'Claim and Argument' },
+          { code: 'D', text: 'Classification' },
+          { code: 'E', text: 'Compare and Contrast' },
+          { code: 'F', text: 'Definition and Example' },
+          { code: 'G', text: 'Problem and Solution' },
+          { code: 'H', text: 'Sequence' }
         ],
-        headings: [
-          { numeral: 'i', text: 'You must buy special shoes before you can start this exercise.' },
-          { numeral: 'ii', text: 'Choosing to travel on foot helps reduce harmful emissions in our cities.' },
-          { numeral: 'iii', text: 'Regular movement greatly improves your cardiovascular endurance over time.' },
-          { numeral: 'iv', text: 'Driving to a park is the most effective way to start a walking routine.' },
-          { numeral: 'v', text: 'Taking a stroll outdoors refreshes the brain and lowers anxiety.' },
-          { numeral: 'vi', text: 'Strolling with partners can make the activity much more enjoyable.' },
-          { numeral: 'vii', text: 'Walking your pets is the only way to meet new people in your neighborhood.' },
-          { numeral: 'viii', text: 'Walking is a simple activity that does not require any expensive gear.' }
+        items: [
+          {
+            id: 'p1_t1',
+            label: 'Text 1',
+            heading: 'Text 1: Online Learning and Traditional Classroom Learning',
+            paragraphs: [
+              'Today, students have more ways to study than ever before. Both online courses and traditional classrooms share the same main goal of helping learners build new skills and understand complex subjects. In both settings, teachers design lessons, assign homework, and test student progress. However, the daily experience of studying in these two environments feels very different.',
+              'The biggest difference lies in schedule flexibility and cost. Online courses allow students to watch recorded lessons from home at any time of day, which helps people who work full-time jobs or live far from a school. Learners also save money because they do not need to pay for daily bus tickets, fuel, or campus housing. In contrast, traditional classrooms follow a fixed timetable, requiring every student to arrive at the same building at a specific hour.',
+              'Social interaction is another area where the two methods differ sharply. In a physical classroom, students can raise their hands, talk directly with classmates, and work together on group projects face-to-face. This direct contact builds strong friendships and makes it easier to ask quick questions. On the other hand, online learners communicate mainly through typed messages and video calls, which can sometimes make studying feel lonely.',
+              'Finally, the learning tools and study environments offer unique advantages and challenges. Traditional classrooms provide a quiet, structured space away from home distractions, and teachers can immediately notice when a student looks confused. Meanwhile, digital platforms offer instant access to educational videos, interactive quizzes, and searchable notes, though students must have strong self-discipline to avoid checking social media during study time.'
+            ],
+            correctAnswer: 'E',
+            reasoning: 'Text 1 systematically examines similarities ("Both online courses and traditional classrooms share...") and differences ("In contrast", "differ sharply", "On the other hand") between online and classroom learning.'
+          },
+          {
+            id: 'p1_t2',
+            label: 'Text 2',
+            heading: 'Text 2: Three Main Types of Renewable Energy',
+            paragraphs: [
+              'As countries look for cleaner ways to power homes and factories, engineers divide renewable energy into distinct categories based on natural sources. Unlike coal or oil, renewable energy comes from natural forces that never run out. Understanding these groups helps city planners choose the best power system for each region.',
+              'The first major category is solar energy, which comes directly from sunlight. Special panels placed on house roofs or across wide open fields capture light from the sun and turn it into electricity. Solar power works especially well in dry, sunny regions where clouds rarely block the sky. Even on cloudy days, modern panels can still collect a smaller amount of useful energy.',
+              'A second category is wind energy, which uses moving air to create power. Engineers build tall white towers with huge blades in windy areas such as open plains, mountain passes, and ocean coasts. When the wind blows, it pushes the blades around, spinning a machine inside the tower that produces electricity. Wind farms can generate power day and night whenever strong breezes blow.',
+              'The third well-known category is hydroelectric energy, which relies on flowing water. Power companies usually build a large wall, called a dam, across a fast-moving river to control the water flow. As water rushes through narrow tunnels inside the dam, it spins heavy wheels that generate steady electricity for nearby cities. Together, these three categories form the foundation of modern clean power.'
+            ],
+            correctAnswer: 'D',
+            reasoning: 'Text 2 divides a broad subject (renewable energy) into three distinct groups ("The first major category", "A second category", "The third well-known category") based on natural energy sources.'
+          },
+          {
+            id: 'p1_t3',
+            label: 'Text 3',
+            heading: 'Text 3: The History of the Modern Bicycle',
+            paragraphs: [
+              'The bicycle is one of the simplest and most popular vehicles in the world, yet its design took nearly two hundred years to develop. In 1817, a German inventor named Karl von Drais built the earliest version out of wood. His machine had two wheels and a steering bar, but it had no pedals. Riders had to push their feet against the ground to move forward, which earned the invention the nickname "running machine."',
+              'More than forty years later, during the 1860s, French builders improved the design by attaching pedals directly to the front wheel. Soon after, in the 1870s, engineers created the famous "high-wheeler" bicycle, which featured a giant front wheel and a tiny back wheel. Although the large wheel allowed riders to travel faster with each turn of the pedals, the high seat made balancing difficult and falls quite dangerous.',
+              'A major breakthrough arrived in 1885 when English engineer John Kemp Starley introduced the "safety bicycle." This new model used two wheels of equal size and connected the pedals to the back wheel with a metal chain. A few years later, Scottish inventor John Dunlop added air-filled rubber tires, making rides much smoother and safer on rough stone streets.',
+              'Throughout the twentieth century and into today, new materials and technology continued to shape cycling. Lightweight aluminum and carbon frames replaced heavy steel, while gear systems helped riders climb steep hills easily. Today, modern electric bicycles add small battery motors to assist with pedaling, turning the bicycle into an effortless daily transport option for millions of commuters.'
+            ],
+            correctAnswer: 'B',
+            reasoning: 'Text 3 traces the historical development of the bicycle in strict time order using specific dates and eras: 1817, the 1860s, the 1870s, 1885, the twentieth century, and today.'
+          },
+          {
+            id: 'p1_t4',
+            label: 'Text 4',
+            heading: 'Text 4: Why High Schools Should Teach Money Management',
+            paragraphs: [
+              'High schools spend years teaching algebra, history, and biology, yet most students graduate without knowing how to manage a basic personal budget. Every high school should require students to complete a practical money management course before graduation. While traditional academic subjects remain important, financial literacy is an essential life skill that directly shapes a young person\'s future stability.',
+              'First, early financial education protects young adults from making expensive mistakes with debt. Every year, thousands of eighteen-year-olds sign up for credit cards or student loans without understanding how interest rates work. When small unpaid balances grow rapidly, young workers often spend years paying off avoidable debt. Teaching students how to track spending, save a portion of every paycheck, and compare loan terms gives them the confidence to make smart choices from the start.',
+              'Some critics argue that parents, rather than schools, should be responsible for teaching children about money. However, many adults struggle with their own finances or feel uncomfortable discussing income and debt at home. Relying only on families means that students from low-income or financially inexperienced households face an unfair disadvantage. A required school class ensures that every young person receives accurate, equal guidance regardless of their background.',
+              'In short, preparing teenagers for adulthood means teaching them how to handle real-world responsibilities. By making personal finance a mandatory part of high school education, schools can help a new generation build healthy saving habits, avoid unnecessary debt, and achieve lasting financial independence.'
+            ],
+            correctAnswer: 'C',
+            reasoning: 'Text 4 states a clear debatable position ("Every high school should require students to complete a practical money management course"), supports it with reasons, addresses an opposing viewpoint ("Some critics argue... However..."), and concludes with a persuasive call to action.'
+          },
+          {
+            id: 'p1_t5',
+            label: 'Text 5',
+            heading: 'Text 5: How Lack of Sleep Affects the Body and Mind',
+            paragraphs: [
+              'Modern life makes it easy to stay awake late into the night. Bright smartphone screens, heavy school or work schedules, and evening coffee often prevent people from getting the seven to eight hours of rest they need. While missing a few hours of sleep may seem harmless, poor sleep triggers a chain of negative reactions across both the brain and the body.',
+              'The most immediate effect appears in how the brain processes information. During deep sleep, the brain organizes daily memories and clears away mental waste. When a person sleeps fewer than six hours, brain cells struggle to store new facts, which causes poor concentration and forgetfulness the next day. Furthermore, tired drivers and workers experience much slower reaction times, leading to a higher risk of everyday accidents.',
+              'Lack of sleep also has a strong impact on emotional balance. Without enough rest, the brain\'s stress center becomes overly active and releases higher levels of stress hormones. As a result, sleep-deprived people often feel irritable, impatient, and anxious over minor problems that they would normally handle calmly. Over time, this emotional strain can damage relationships at home and at work.',
+              'Finally, ongoing sleep shortage harms long-term physical health. Because the body repairs muscles and strengthens its immune system during rest, losing sleep week after week leaves people vulnerable to frequent colds and infections. Chronic sleep loss also disrupts hormones that control hunger, which often leads to weight gain and increases the risk of heart disease later in life.'
+            ],
+            correctAnswer: 'A',
+            reasoning: 'Text 5 explains how one primary cause (lack of sleep) triggers cognitive, emotional, and physical effects ("triggers a chain of negative reactions", "The most immediate effect", "which causes", "As a result", "often leads to").'
+          }
         ]
       },
 
-      // PASSAGE 2 (Basic Level - 5 Qs)
+      // -----------------------------------------------------------------------
+      // PART 2: IDENTIFYING TOPIC SENTENCES (1 Passage, 4 Paragraphs x 10 Sent)
+      // -----------------------------------------------------------------------
       {
         id: 2,
-        level: 'basic',
-        levelLabel: 'Basic Level',
-        title: 'Exercise 2: The Importance of Sleep',
-        instructions: '',
-        paragraphs: [
-          {
-            label: 'A',
-            text: 'Sleep is a fundamental biological need that allows the body to repair itself. Even though we appear to be doing nothing, our bodies are hard at work healing damaged tissues and fighting off infections. Because of this, getting a full night of rest is absolutely essential for our daily survival. We spend roughly a third of our lives asleep.',
-            correctHeading: 'ii',
-            reasoning: 'Paragraph A states that sleep allows the body to heal damaged tissues, fight infections, and function for daily survival (distractor iv distorts "roughly a third of our lives").'
-          },
-          {
-            label: 'B',
-            text: 'When we close our eyes, our brain undergoes a complex sorting process. Sleep helps the brain organize the events of the day and plays a key role in memory consolidation. Without enough rest, we struggle to focus the next morning, making learning new information incredibly difficult.',
-            correctHeading: 'viii',
-            reasoning: 'Paragraph B explains that sleep organizes daily events and supports memory consolidation ("storage of new information"), unlike distractor vii.'
-          },
-          {
-            label: 'C',
-            text: 'A lack of proper rest also takes a massive toll on our emotional state. People who do not sleep well are often prone to mood swings and negative thinking. Even missing just a few hours of rest can make a normally patient person highly irritable and quick to anger.',
-            correctHeading: 'v',
-            reasoning: 'Paragraph C describes emotional impacts, noting that sleep loss makes people irritable and quick to anger ("very cranky").'
-          },
-          {
-            label: 'D',
-            text: 'The long-term physical consequences of ignoring sleep are severe. Chronic sleep deprivation weakens the immune system, making it much harder for the body to fight off common viruses. Over time, a severe lack of rest is linked to a higher risk of chronic illness and heart disease.',
-            correctHeading: 'vi',
-            reasoning: 'Paragraph D details long-term physical harm, showing that chronic sleep deprivation weakens immunity and raises the risk of viruses, chronic illness, and heart disease ("increased chances of sickness").'
-          },
-          {
-            label: 'E',
-            text: 'To get better rest, experts recommend practicing good bedtime habits. You should keep your bedroom dark, avoid looking at bright screens, and try to go to bed at the exact same time every night. Maintaining this consistent schedule trains your brain to know exactly when it is time to shut down.',
-            correctHeading: 'iii',
-            reasoning: 'Paragraph E recommends dark rooms, avoiding screens, and going to bed at the exact same time ("consistent bedtime routine") for better rest (unlike opposite distractor i).'
-          }
+        modeKey: 'part2',
+        partBadge: 'Part 2',
+        shortNavLabel: 'Part 2: Topic Sentence',
+        title: 'Part 2: Urban Community Gardens',
+        countBadgeText: '4 Paragraphs (10 Sentences Each)',
+        instructions: 'Read the four-paragraph passage carefully. Each paragraph contains ten (10) numbered sentences. Identify the exact sentence number (1–10) that serves as the topic sentence (the sentence stating the main idea) for each paragraph. You can click any numbered sentence inside the text or select it from the right-hand panel.',
+        bankSubHeader: 'Topic Sentence Location (1–10)',
+        uniqueOptions: false,
+        options: [
+          { code: '1', text: 'The first sentence (Sentence 1)' },
+          { code: '2', text: 'The second sentence (Sentence 2)' },
+          { code: '3', text: 'The third sentence (Sentence 3)' },
+          { code: '4', text: 'The fourth sentence (Sentence 4)' },
+          { code: '5', text: 'The fifth sentence (Sentence 5)' },
+          { code: '6', text: 'The sixth sentence (Sentence 6)' },
+          { code: '7', text: 'The seventh sentence (Sentence 7)' },
+          { code: '8', text: 'The eighth sentence (Sentence 8)' },
+          { code: '9', text: 'The ninth sentence (Sentence 9)' },
+          { code: '10', text: 'The tenth sentence (Sentence 10)' }
         ],
-        headings: [
-          { numeral: 'i', text: 'Staring at screens before bed is the best way to fall asleep fast.' },
-          { numeral: 'ii', text: 'Getting enough rest is crucial for our bodies to heal and function.' },
-          { numeral: 'iii', text: 'Maintaining a consistent bedtime routine will help you rest much better.' },
-          { numeral: 'iv', text: 'You must sleep for exactly one third of your day to be healthy.' },
-          { numeral: 'v', text: 'Failing to get enough rest can cause a person to feel very cranky.' },
-          { numeral: 'vi', text: 'A severe lack of rest can directly lead to increased chances of sickness.' },
-          { numeral: 'vii', text: 'Learning in your sleep is a proven scientific way to get smarter.' },
-          { numeral: 'viii', text: 'Resting properly assists the brain in the storage of new information.' }
+        items: [
+          {
+            id: 'p2_p1',
+            label: 'Paragraph 1',
+            heading: 'Paragraph 1',
+            sentences: [
+              'Many people walk past community gardens in big cities without noticing what happens inside.',
+              'At first glance, these small green spaces look like simple patches of grass and flowers between tall buildings.',
+              'However, urban community gardens play a vital role in improving city life for local residents.',
+              'First, they give families access to fresh, healthy vegetables at a very low cost.',
+              'Growing tomatoes, peppers, and leafy greens locally helps households save money on weekly groceries.',
+              'In addition, working side by side in the soil brings neighbors of different ages and backgrounds together.',
+              'Older residents often share gardening tips with young parents and students who have never planted seeds before.',
+              'These shared spaces also teach children where healthy food comes from and encourage them to eat more vegetables.',
+              'Beyond food and friendship, green plants cool down hot city streets and absorb rainwater during heavy storms.',
+              'Spending even an hour tending plants outdoors helps busy city workers relax and reduce daily stress.'
+            ],
+            correctAnswer: '3',
+            reasoning: 'Sentence 3 ("However, urban community gardens play a vital role in improving city life for local residents.") introduces the broad main idea, while Sentences 1–2 set context and Sentences 4–10 list specific benefits (affordable food, neighborly connection, healthier kids, cooler streets, stress relief).'
+          },
+          {
+            id: 'p2_p2',
+            label: 'Paragraph 2',
+            heading: 'Paragraph 2',
+            sentences: [
+              'Growing vegetables in a shared neighborhood plot requires more than just seeds and water.',
+              'Successful community gardens depend on clear rules and strong teamwork among their members.',
+              'Most gardens begin by assigning small individual beds while keeping common areas open for everyone to share.',
+              'Members usually sign a simple agreement promising to weed their own plots and keep shared pathways clean.',
+              'Watering schedules ensure that thirsty plants stay healthy even when some gardeners travel out of town.',
+              'Shared tools such as shovels, hoses, and wheelbarrows are cleaned and returned to a locked shed after every use.',
+              'Gardeners also work together to turn kitchen scraps and dry leaves into rich natural compost for the soil.',
+              'Monthly group meetings give everyone a fair voice when planning seasonal planting or fixing broken fences.',
+              'When disagreements happen over shade or spreading plants, friendly communication helps solve the problem quickly.',
+              'Through this steady cooperation, a group of strangers turns into a reliable team that keeps the garden alive.'
+            ],
+            correctAnswer: '2',
+            reasoning: 'Sentence 2 ("Successful community gardens depend on clear rules and strong teamwork among their members.") states the controlling idea that every subsequent sentence (Sentences 3–10) illustrates through plot agreements, watering schedules, shared tools, composting, and group meetings.'
+          },
+          {
+            id: 'p2_p3',
+            label: 'Paragraph 3',
+            heading: 'Paragraph 3',
+            sentences: [
+              'In many older industrial cities, empty lots sit unused for years after factories or shops close down.',
+              'Wind blows plastic trash across the broken concrete, and tall weeds soon cover the ground.',
+              'Neighbors often avoid walking past these dark, neglected corners after sunset.',
+              'Nearby stores also lose customers because the surrounding street feels forgotten and unsafe.',
+              'Several years ago, local volunteers in one neighborhood decided to clear away the garbage and bring in clean soil.',
+              'Within a single summer, that empty corner transformed into a bright garden filled with sunflowers and fresh beans.',
+              'Turning empty city land into active gardens brings both safety and pride back to struggling neighborhoods.',
+              'Once the garden opened, more families began walking outside and chatting along the sidewalks every evening.',
+              'Studies show that street crime often drops when neighbors regularly watch over a cared-for public space.',
+              'Local shop owners even reported cleaner streets and friendlier foot traffic around the entire block.'
+            ],
+            correctAnswer: '7',
+            reasoning: 'After Sentences 1–6 describe an abandoned lot and its cleanup, Sentence 7 ("Turning empty city land into active gardens brings both safety and pride back to struggling neighborhoods.") states the central point, which Sentences 8–10 support with evidence of evening foot traffic, reduced crime, and revived local business.'
+          },
+          {
+            id: 'p2_p4',
+            label: 'Paragraph 4',
+            heading: 'Paragraph 4',
+            sentences: [
+              'Starting a city garden sounds simple, yet new organizers quickly face several practical obstacles.',
+              'Finding clean soil that is free from old building waste can be difficult and expensive.',
+              'Hot summer weeks without rain also make regular watering hard for people with full-time jobs.',
+              'Furthermore, some landowners prefer to sell empty lots to developers who want to build profitable apartment towers.',
+              'Because of these pressures, a few neighborhood gardens close after only one or two growing seasons.',
+              'Despite these challenges, smart planning and city support can keep community gardens thriving for decades.',
+              'City councils can protect popular garden sites by offering long-term land leases at low rates.',
+              'Building raised wooden garden beds lets residents grow safe, healthy crops above old city ground.',
+              'Large rainwater tanks connected to nearby roofs provide free water during dry summer months.',
+              'With these practical solutions in place, urban gardens can remain green neighborhood treasures for future generations.'
+            ],
+            correctAnswer: '6',
+            reasoning: 'Sentences 1–5 outline initial obstacles, and Sentence 6 ("Despite these challenges, smart planning and city support can keep community gardens thriving for decades.") pivots to the main point of the paragraph, followed by three concrete solutions in Sentences 7–9 (land leases, raised beds, rainwater tanks).'
+          }
         ]
       },
 
-      // PASSAGE 3 (Basic Level - 5 Qs)
+      // -----------------------------------------------------------------------
+      // PART 3: HEADING AND MATCHING (1 Passage, 6 Paragraphs, 12 Subheadings)
+      // -----------------------------------------------------------------------
       {
         id: 3,
-        level: 'basic',
-        levelLabel: 'Basic Level',
-        title: 'Exercise 3: Growing a Vegetable Garden',
-        instructions: '',
-        paragraphs: [
-          {
-            label: 'A',
-            text: 'Starting a vegetable garden begins with finding the perfect spot in your yard. Most edible plants require at least six hours of direct sunlight every day to grow properly. You must also ensure the location has good drainage so that the roots of your plants do not sit in puddles of water.',
-            correctHeading: 'vii',
-            reasoning: 'Paragraph A identifies choosing a yard spot with at least six hours of direct sunlight ("sunny location") and drainage as the very first step.'
-          },
-          {
-            label: 'B',
-            text: 'Once you have chosen your area, you must prepare the dirt. Healthy soil is the foundation of a successful garden, so many gardeners add compost or organic matter to provide extra nutrients. It is also important to remove any existing weeds that might steal water away from your new seeds.',
-            correctHeading: 'viii',
-            reasoning: 'Paragraph B explains preparing the soil ("earth") with compost or organic matter ("rich nutrients") and removing weeds before planting seeds.'
-          },
-          {
-            label: 'C',
-            text: 'The next step is deciding what to plant in your garden space. It is highly recommended to start with easy, low-maintenance vegetables like tomatoes, radishes, and carrots. These forgiving crops build confidence and are perfect for beginners who are still learning how gardening works.',
-            correctHeading: 'ii',
-            reasoning: 'Paragraph C directly recommends starting with low-maintenance, "forgiving crops" for beginners ("gardening novices").'
-          },
-          {
-            label: 'D',
-            text: 'After planting, taking care of your garden requires patience and close observation. Plants need water, but watering them too much is just as dangerous as watering them too little. Maintaining consistency in your daily care routine ensures that the fragile seedlings survive the hot summer months.',
-            correctHeading: 'vi',
-            reasoning: 'Paragraph D focuses on balanced, consistent watering ("regularity with your hydration") so seedlings survive summer heat.'
-          },
-          {
-            label: 'E',
-            text: 'The final and most exciting stage of gardening is the harvest. After months of hard work, you finally get to pick the vegetables when they are fully ripe. Eating food that you grew with your own two hands provides a wonderful reward and a deep sense of accomplishment.',
-            correctHeading: 'iii',
-            reasoning: 'Paragraph E describes picking ripe vegetables ("gathering mature crops") and feeling a deep sense of accomplishment (unlike distractor i).'
-          }
+        modeKey: 'part3',
+        partBadge: 'Part 3',
+        shortNavLabel: 'Part 3: Headings',
+        title: 'Part 3: The Amazing World of Honeybees',
+        countBadgeText: '6 Paragraphs (12 Subheadings)',
+        instructions: 'The passage below has six paragraphs (Paragraphs 1–6). Choose the correct heading for each paragraph from the List of Headings (i–xii). (Six headings will not be used.)',
+        bankSubHeader: 'List of Headings (i–xii)',
+        uniqueOptions: true,
+        options: [
+          { code: 'i', text: 'How Bees Share Directions Through Movement' },
+          { code: 'ii', text: 'Practical Steps Everyone Can Take to Protect Bees' },
+          { code: 'iii', text: 'Why Honey Never Spoils in Sealed Jars' },
+          { code: 'iv', text: 'The History of Beekeeping in Ancient Egypt' },
+          { code: 'v', text: 'Serious Threats Reducing Global Bee Numbers' },
+          { code: 'vi', text: 'Comparing Wild Bumblebees and Wasps' },
+          { code: 'vii', text: 'Clear Roles Inside a Busy Beehive' },
+          { code: 'viii', text: 'How Farmers Build Wooden Bee Boxes' },
+          { code: 'ix', text: 'Why Honeybees Matter to the Food We Eat' },
+          { code: 'x', text: 'Creative Ways Scientists and Cities Help Bees Recover' },
+          { code: 'xi', text: 'Different Flavors of Flower Honey Around the World' },
+          { code: 'xii', text: 'How Bees Survive Freezing Arctic Winters' }
         ],
-        headings: [
-          { numeral: 'i', text: 'The best reward you can get is selling your vegetables at the local market.' },
-          { numeral: 'ii', text: 'Forgiving crops are highly recommended for gardening novices.' },
-          { numeral: 'iii', text: 'Gathering mature crops brings a great sense of accomplishment.' },
-          { numeral: 'iv', text: 'You should always grow carrots indoors to keep them safe from pests.' },
-          { numeral: 'v', text: 'Plants will die if they get too much sunlight during the afternoon.' },
-          { numeral: 'vi', text: 'Maintaining regularity with your hydration ensures your plants survive.' },
-          { numeral: 'vii', text: 'Finding a sunny location is the first step to starting your plants.' },
-          { numeral: 'viii', text: 'Preparing the earth with rich nutrients is necessary before planting seeds.' }
-        ]
-      },
-
-      // PASSAGE 4 (Medium Level - 7 Qs)
-      {
-        id: 4,
-        level: 'medium',
-        levelLabel: 'Medium Level',
-        title: 'Exercise 4: The Mechanics of Hegemony',
-        instructions: '',
-        paragraphs: [
+        items: [
           {
-            label: 'A',
-            text: 'Hegemonic structures have been used for centuries in various parts of the world to convert military superiority into political dominance for controlling trade and expanding borders. Experiments to establish ideological hegemony with cultural soft power began in Western Europe in the late 19th century. These early efforts produced sufficient sway to ideologically align one or two neighboring states.',
-            correctHeading: 'viii',
-            reasoning: 'Paragraph A describes late 19th-century Western European experiments ("early historical attempts") that produced enough sway to align neighboring states.'
+            id: 'p3_p1',
+            label: 'Paragraph 1',
+            heading: 'Paragraph 1',
+            paragraphs: [
+              'Most people think of honeybees simply as insects that make sweet golden honey, yet their most important job happens in farm fields and orchards. As honeybees fly from blossom to blossom to collect nectar, fine yellow powder called pollen sticks to their fuzzy bodies and transfers between flowers. This process, known as pollination, allows plants to produce fruits, vegetables, nuts, and seeds. In fact, roughly one-third of all the food people eat every day depends on pollinators like honeybees. Without their quiet work, supermarket shelves would quickly lose apples, almonds, strawberries, cucumbers, and many other nutritious crops.'
+            ],
+            correctAnswer: 'ix',
+            reasoning: 'Paragraph 1 focuses on pollination and explains that roughly one-third of our daily food—including apples, almonds, strawberries, and cucumbers—depends on honeybees.'
           },
           {
-            label: 'B',
-            text: "Unlike traditional imperial hegemony, which resembles a rigid military occupation, today's cultural hegemony looks like voluntary global integration. Its modern design and economic incentives allow it to generate an abundance of soft power while also producing diplomatic leverage and wealth. Unlike overt coercion, modern hegemony produces renewable influence during times of peace as well as during conflicts. In the late 20th century, industrialized and developing countries alike started using economic hegemony as an adaptable source of power to complement existing military forces and to bring influence to remote regions. In the global arena, the cultural-hegemony industry began in earnest post-WWII with the erection of relatively small international institutions capable of generating a combined total of significant diplomatic sway. Within a decade, the number of allied nations had increased tenfold, and by the 1990s they had multiplied one hundredfold. By 2010, it was estimated that sufficient soft power was available to enact massive global policy shifts annually.",
-            correctHeading: 'iii',
-            reasoning: "Paragraph B contrasts military occupation with today's cultural hegemony (\"voluntary global integration\" / \"unification\") generating diplomatic leverage and wealth worldwide."
+            id: 'p3_p2',
+            label: 'Paragraph 2',
+            heading: 'Paragraph 2',
+            paragraphs: [
+              'Inside a single beehive, up to fifty thousand bees live together in an organized society where every member has a specific job. At the center of the colony is one queen bee, whose main duty is to lay up to two thousand eggs each day. Almost all the other bees are female workers that divide the daily chores according to their age. Young workers clean the wax cells, feed baby larvae, and fan their wings to keep the hive cool, while older workers guard the entrance and fly out to gather food. Meanwhile, a small group of male bees, called drones, do not collect nectar or sting, as their only role is to mate with a new queen.'
+            ],
+            correctAnswer: 'vii',
+            reasoning: 'Paragraph 2 describes the structured division of labor inside a beehive across the queen, young female workers, older female workers, and male drones.'
           },
           {
-            label: 'C',
-            text: 'There are disadvantages to living under a global hegemony. Some people object to the overwhelming homogenization of local cultures, and others do not like to see hegemonic powers clustered in global financial centers and along trade routes because they interfere with domestic sovereignty. Sociologists have charged that modern hegemonies are responsible for the loss of some endangered indigenous traditions. On the other hand, maintaining a unipolar hegemony offers many geopolitical advantages. Hegemonic systems do not produce constant border wars, arbitrary trade tariffs, diplomatic vacuums, or maritime piracy. Because hegemonic stability does not require daily military intervention to operate, it is especially well suited to interconnected global markets. Hegemony also offers the added benefit of reducing conflict on borders that are prone to historical disputes, because superpowers capture the political narrative and decrease its potential for regional destruction.',
-            correctHeading: 'xi',
-            reasoning: 'Paragraph C balances disadvantages (homogenization of local cultures and threats to domestic sovereignty) against advantages (preventing border wars and stabilizing interconnected global markets).'
+            id: 'p3_p3',
+            label: 'Paragraph 3',
+            heading: 'Paragraph 3',
+            paragraphs: [
+              'Because fields of blooming flowers can be miles away from the hive, honeybees use a remarkable form of communication to guide one another. When a scout bee discovers a rich patch of flowers, she flies home and performs a special figure-eight movement known as the "waggle dance" on the vertical honeycomb. The angle of her body in relation to the sun shows the exact direction her sisters should fly. In addition, the length of time she shakes her abdomen tells the other bees how far away the food is. Within minutes, dozens of workers leave the hive and fly straight to the target flowers.'
+            ],
+            correctAnswer: 'i',
+            reasoning: 'Paragraph 3 explains how scout bees perform the figure-eight "waggle dance" to communicate exact flight direction and distance to flower fields.'
           },
           {
-            label: 'D',
-            text: "The theoretical framework of this phenomenon relies heavily on the writings of early twentieth-century thinkers who sought to explain why populations consent to their own subjugation. By analyzing class relations, education systems, and media narratives, scholars recognized that the ruling class continuously refines the ideologies presented to the public. Consequently, the system acts as a cultural filter, automatically marginalizing radical alternative perspectives and highlighting values that align with the ruling elite's established worldview. This invisible curation happens gradually, ensuring that citizens remain largely unaware of the power dynamics shaping their daily lives.",
-            correctHeading: 'vii',
-            reasoning: 'Paragraph D outlines early 20th-century theoretical frameworks explaining how the ruling class acts as a cultural filter so populations consent to their own subjugation ("oppression").'
+            id: 'p3_p4',
+            label: 'Paragraph 4',
+            heading: 'Paragraph 4',
+            paragraphs: [
+              'Despite their importance and intelligence, honeybee populations around the world have dropped sharply over the past few decades. One major cause is the heavy use of chemical farm sprays that weaken bees\' memory and make it hard for them to find their way back to the hive. At the same time, expanding cities and single-crop farms have replaced wildflower meadows, leaving bees with fewer food choices throughout the year. To make matters worse, tiny parasitic mites attach themselves to honeybees and spread deadly viruses from one colony to another.'
+            ],
+            correctAnswer: 'v',
+            reasoning: 'Paragraph 4 details three major dangers causing global honeybee populations to decline: chemical pesticides, habitat loss from urban expansion and monoculture farming, and parasitic mites.'
           },
           {
-            label: 'E',
-            text: 'From a structural standpoint, the effectiveness of these dominant power systems is deeply rooted in civil institutions rather than direct state violence. Schools, religious organizations, and media conglomerates possess a natural tendency to disseminate information that validates the pre-existing social hierarchy while actively discouraging revolutionary thought. When citizens interact with an institution that perfectly mirrors the societal consensus, their social standing is reinforced, creating a sense of belonging. Over time, this systemic validation transforms casual civic participation into rigid ideological conformity that is incredibly difficult to dismantle.',
-            correctHeading: 'v',
-            reasoning: 'Paragraph E explains how civil institutions (schools, religious groups, media) reinforce social standing and turn civic participation into rigid ideological conformity ("compliance").'
+            id: 'p3_p5',
+            label: 'Paragraph 5',
+            heading: 'Paragraph 5',
+            paragraphs: [
+              'To reverse this dangerous decline, researchers and urban planners are developing innovative solutions to support bee health. In laboratories, scientists are breeding stronger bee families that naturally resist harmful mites and are testing safe, plant-based treatments for hives. Meanwhile, many large cities have turned unused rooftops on hotels, museums, and office towers into thriving urban apiaries. Highway departments in several countries have also stopped mowing roadside grass so often, allowing native wildflowers to bloom and create safe feeding corridors for traveling bees.'
+            ],
+            correctAnswer: 'x',
+            reasoning: 'Paragraph 5 highlights innovative recovery initiatives led by researchers (mite-resistant breeding, plant-based treatments) and cities/planners (rooftop apiaries, unmowed wildflower corridors).'
           },
           {
-            label: 'F',
-            text: 'The widespread proliferation of these dominant environments has profoundly affected modern economic processes worldwide. Transnational corporations now frequently bypass traditional, state-level regulations in favor of international trade agreements delivered directly into global economic frameworks. As a result, developing nations rarely encounter viable alternative economic models, leading to deeply entrenched financial dependencies. This structural inequality makes economic self-sufficiency increasingly rare, as global markets demand strict adherence to the neoliberal ideologies fostered within their respective international organizations.',
-            correctHeading: 'i',
-            reasoning: 'Paragraph F shows transnational corporations bypassing state laws via international trade agreements, locking developing nations into entrenched financial dependencies ("strict financial reliances").'
-          },
-          {
-            label: 'G',
-            text: 'Despite the pervasive nature of these global structures, marginalized groups are continuously exploring methods to mitigate their dominating effects. Several grassroots movements have experimented with introducing localized economic systems or adjusting community education to prioritize diverse indigenous viewpoints over pure globalized metrics. Activist networks are also emphasizing critical literacy, teaching individuals how to proactively question mainstream narratives. Ultimately, dismantling these hegemonic barriers requires a conscious effort from both structural reformers and everyday citizens to prioritize equity over comfortable subordination.',
-            correctHeading: 'x',
-            reasoning: 'Paragraph G highlights grassroots movements and activist networks promoting critical literacy so citizens reject comfortable subordination ("submission").'
+            id: 'p3_p6',
+            label: 'Paragraph 6',
+            heading: 'Paragraph 6',
+            paragraphs: [
+              'Ordinary people do not need to become beekeepers to make a real difference for these helpful insects. Anyone with a small backyard, patio, or sunny balcony can plant native flowers that bloom from early spring until late autumn. Avoiding harsh chemical weed killers in home gardens keeps pollen safe for visiting bees and butterflies. People can also place a shallow dish of fresh water filled with small stones outdoors so thirsty bees can land and drink safely without drowning, or choose to buy raw honey from local beekeepers.'
+            ],
+            correctAnswer: 'ii',
+            reasoning: 'Paragraph 6 outlines simple, everyday actions individuals can take at home—planting native flowers, avoiding chemical weed killers, providing a shallow water dish with stones, and buying local honey.'
           }
-        ],
-        headings: [
-          { numeral: 'i', text: 'Transnational corporations force developing nations into strict financial reliances by monopolizing global trade agreements.' },
-          { numeral: 'ii', text: 'Expanding borders is the only way to convert mechanical energy into political dominance.' },
-          { numeral: 'iii', text: 'Modern cultural dominance operates as a voluntary unification that generates vast diplomatic and economic power worldwide.' },
-          { numeral: 'iv', text: 'State-level regulations are strictly followed by transnational corporations to prevent global structural inequality.' },
-          { numeral: 'v', text: 'Civil institutions reinforce the social hierarchy by rewarding civic participation and transforming it into rigid ideological compliance.' },
-          { numeral: 'vi', text: 'Media conglomerates often encourage revolutionary thought by directly opposing the pre-existing social hierarchy.' },
-          { numeral: 'vii', text: 'Theoretical frameworks suggest that the ruling class filters cultural narratives to make populations consent to their own oppression.' },
-          { numeral: 'viii', text: 'Early historical attempts to build ideological dominance yielded enough influence to align neighboring nations.' },
-          { numeral: 'ix', text: 'Arbitrary trade tariffs are the primary reason why superpowers fail to reduce maritime piracy.' },
-          { numeral: 'x', text: 'Grassroots movements and activist networks attempt to counter dominating global structures by educating citizens to reject comfortable submission.' },
-          { numeral: 'xi', text: 'While creating cultural uniformity and threatening local sovereignty, a dominant global power can also prevent regional conflicts and stabilize markets.' },
-          { numeral: 'xii', text: 'Industrialized countries lost their diplomatic leverage when they multiplied their international institutions one hundredfold.' }
-        ]
-      },
-
-      // PASSAGE 5 (Medium Level - 7 Qs)
-      {
-        id: 5,
-        level: 'medium',
-        levelLabel: 'Medium Level',
-        title: 'Exercise 5: The Architecture of Echo Chambers',
-        instructions: 'Match each paragraph (A–G) with the correct heading. Correct headings paraphrase key ideas from the paragraph, while distractors reuse exact words from the passage to mislead readers.',
-        paragraphs: [
-          {
-            label: 'A',
-            text: 'Information networks have been used for centuries in various parts of the world to disseminate news and ideas to foster social cohesion and political alignment. Experiments to study isolated communication networks began in the social sciences in the late 1960s. These early efforts produced sufficient data to identify one or two primary mechanisms of group polarization.',
-            correctHeading: 'iv',
-            reasoning: 'Paragraph A traces communication networks used for centuries to foster "social cohesion" ("group unity") and 1960s social science studies before the digital era.'
-          },
-          {
-            label: 'B',
-            text: "Unlike traditional community forums, which resemble an open marketplace with diverse voices, today's digital echo chambers look like impenetrable silos. Their modern algorithmic design and data tracking allow them to generate an abundance of highly personalized content while also producing intense emotional engagement and validation. Unlike print media systems, digital echo chambers produce continuous feedback loops at night as well as during the day. In the 2010s, democratic and authoritarian countries alike started observing echo chambers as a dominant force of information consumption to reinforce existing beliefs and to bring targeted messaging to remote populations. In the United States, the modern algorithmic industry began on social platforms in 2004 with the creation of relatively small networks capable of generating a combined total of thousands of daily interactions. Within a year, the number of isolated networks had increased 10 times, and by 2016 they had multiplied one hundredfold. By 2020, it was estimated that sufficient data was available to provide more than 1 trillion personalized content recommendations annually.",
-            correctHeading: 'i',
-            reasoning: 'Paragraph B details the rapid 10x to 100x growth of platforms generating "an abundance of highly personalized content" ("a plethora of highly customized content") inside "impenetrable silos".'
-          },
-          {
-            label: 'C',
-            text: 'There are disadvantages to existing within an echo chamber. Some people object to the overwhelming polarization of these networks, and others do not like to see echo chambers clustered in online forums and along political divides because they interfere with objective viewpoints. Sociologists have charged that these digital silos are responsible for the loss of some types of constructive civic discourse. On the other hand, finding communities with similar interests offers many psychological advantages. Digital groups do not produce immediate interpersonal conflict, chronic social rejection, or constant ideological friction. Because niche forums do not require physical proximity to operate, they are especially well suited to isolated individuals. Online grouping also offers the added benefit of reducing anxiety for marginalized groups who are prone to discrimination by mainstream society, because these chambers capture shared experiences and decrease the potential for real-world emotional harm.',
-            correctHeading: 'ix',
-            reasoning: 'Paragraph C contrasts the loss of "constructive civic discourse" with the psychological relief ("safe haven free from ideological tension") provided to marginalized ("vulnerable") groups.'
-          },
-          {
-            label: 'D',
-            text: "The underlying architecture of these modern networks relies heavily on machine learning algorithms designed to maximize user retention. By analyzing click-through rates, reading times, and interactive metrics, the software continuously refines the material presented to the user. Consequently, the system acts as a digital filter, automatically removing dissenting opinions and highlighting content that aligns with the user’s established worldview. This invisible curation happens instantaneously, ensuring that participants remain completely unaware of the information they are missing.",
-            correctHeading: 'ii',
-            reasoning: 'Paragraph D explains how machine learning ("artificial intelligence") tracks "interactive metrics", removes "dissenting opinions" ("opposing views"), and leaves users "unaware" ("without their knowledge").'
-          },
-          {
-            label: 'E',
-            text: 'From a psychological standpoint, the effectiveness of these isolated spaces is deeply rooted in confirmation bias. Human beings possess a natural tendency to seek out information that validates their pre-existing assumptions while actively dismissing contradictory evidence. When users enter a digital space that perfectly mirrors their internal beliefs, their brains release dopamine, creating a rewarding sensation. Over time, this neurological reward system transforms casual browsing habits into rigid ideological loyalties that are incredibly difficult to dismantle.',
-            correctHeading: 'xi',
-            reasoning: 'Paragraph E links confirmation bias ("dismissing contradictory evidence") with dopamine ("neurological rewards") that cements "rigid ideological loyalties" ("intense ideological devotions").'
-          },
-          {
-            label: 'F',
-            text: 'The widespread proliferation of these digital environments has profoundly affected modern electoral processes worldwide. Political campaigns now frequently bypass traditional, broad-based media in favor of micro-targeted advertisements delivered directly into specific ideological silos. As a result, voters rarely encounter opposing arguments, leading to deeply entrenched partisan divides. This fragmentation makes political compromise increasingly rare, as constituents demand strict adherence to the extreme ideologies fostered within their respective online communities.',
-            correctHeading: 'vii',
-            reasoning: 'Paragraph F describes political campaigns using "micro-targeted" ("highly specific") ads that deepen partisan divides and make "political compromise increasingly rare".'
-          },
-          {
-            label: 'G',
-            text: 'Despite the pervasive nature of these networks, researchers are continuously exploring methods to mitigate their isolating effects. Several technology companies have experimented with introducing randomized content streams or adjusting algorithms to prioritize diverse viewpoints over pure engagement metrics. Educational institutions are also emphasizing media literacy, teaching individuals how to proactively seek out contradictory information. Ultimately, dismantling these digital barriers requires a conscious effort from both platform developers and individual users to prioritize truth over comfortable validation.',
-            correctHeading: 'v',
-            reasoning: 'Paragraph G highlights tech companies adjusting algorithms and schools teaching "media literacy" ("critical thinking education") to "mitigate their isolating effects".'
-          }
-        ],
-        headings: [
-          { numeral: 'i', text: 'The rapid expansion of personalized online platforms has created a plethora of highly customized content that mimics isolated silos.' },
-          { numeral: 'ii', text: 'By continuously monitoring engagement metrics, artificial intelligence removes opposing views to keep users engaged without their knowledge.' },
-          { numeral: 'iii', text: 'Physical proximity is strictly required to avoid interpersonal conflict in digital environments.' },
-          { numeral: 'iv', text: 'Early academic studies demonstrated how communication networks fostered group unity long before the digital age.' },
-          { numeral: 'v', text: 'Tech developers and educators are collaborating to lessen the effects of isolation through algorithmic changes and critical thinking education.' },
-          { numeral: 'vi', text: 'Invisible curation allows users to see a perfectly balanced worldview across all platforms.' },
-          { numeral: 'vii', text: 'Modern political campaigns exploit this division by delivering highly specific advertisements that eliminate the possibility of compromise.' },
-          { numeral: 'viii', text: 'The mechanisms of communication networks have always caused irreversible harm to society.' },
-          { numeral: 'ix', text: 'While they hinder objective civic discourse, these communities provide a safe haven free from ideological tension for vulnerable individuals.' },
-          { numeral: 'x', text: 'Pre-existing assumptions can be easily dismantled by dopamine releases during casual browsing.' },
-          { numeral: 'xi', text: 'The human habit of rejecting contradictory facts is strengthened by neurological rewards, cementing intense ideological devotions.' },
-          { numeral: 'xii', text: 'Billions of daily interactions prevent social media platforms from acting as isolated silos.' }
-        ]
-      },
-
-      // PASSAGE 6 (Hard Level - 8 Qs)
-      {
-        id: 6,
-        level: 'hard',
-        levelLabel: 'Hard Level',
-        title: 'Exercise 6: The Paradox of Urban Renewal',
-        instructions: 'Choose the correct heading for each paragraph (A–H). Correct headings paraphrase key concepts from each paragraph, whereas distractors copy exact words from the text to trick readers.',
-        paragraphs: [
-          {
-            label: 'A',
-            text: "A sudden eviction of a beloved neighborhood dive bar in July doesn’t, at first, appear to have much to teach urban ecologists. But some in the sociological world suggest otherwise. Beyond the socially unacceptable side of community displacement, some urban gurus say aggressive developers, bohemian artists, real estate speculators, and others operating on the fringe of zoning laws could teach stagnant municipalities a thing or two about how to revitalize and respond to rapid demographic change.",
-            correctHeading: 'ii',
-            reasoning: 'Paragraph A opens with an eviction and notes that beyond "socially unacceptable" displacement, operators on the "fringe of zoning laws" can teach "stagnant municipalities" how to revitalize.'
-          },
-          {
-            label: 'B',
-            text: "Far from encouraging community destruction, these gurus argue that – in the same way modern cities sometimes copy historical hubs – civic leaders could learn from gentrifiers about adaptability, aesthetic innovation, and the ability to pivot neighborhoods quickly. “There is a dynamism to organic urban renewal that legacy city planners [with large, complex layers of bureaucracy] don’t have,” said Clara Vance, head of the Urban Metamorphosis Institute and global housing advisor. While traditional zoning focuses on rules they have to follow, speculators look to circumvent them. “For developers, the skyline is the limit and that creates the opportunity to think much, much bigger.”",
-            correctHeading: 'v',
-            reasoning: 'Paragraph B parallels how modern cities "copy" ("mimic") historical hubs with how civic leaders can learn "adaptability" and "aesthetic innovation" from gentrifiers ("urban renewers").'
-          },
-          {
-            label: 'C',
-            text: 'The developers of the East End Packing District, for instance, slipped out of their restrictive residential permits through a tiny loophole in the heritage act that led to a mile-long commercial corridor fitted with artisan cafes and tech incubators. Making a lucrative market for it required creative thinking, long-term planning, and determination – essential skills similar to those needed to achieve success in large-scale urban design.',
-            correctHeading: 'vi',
-            reasoning: 'Paragraph C cites East End Packing District developers escaping "restrictive residential permits" via a "loophole", requiring "creative thinking, long-term planning, and determination" like "large-scale urban design".'
-          },
-          {
-            label: 'D',
-            text: "While David Liddell, who heads community strategy for a Brooklyn-based design consultancy, condemns the displacement and other disruptive activities, he became curious as to how gentrified pockets survive. Some districts stay culturally relevant despite multiple efforts by anti-gentrification activists on both sides of the political spectrum and millions of dollars from housing agencies to shut developers down. Liddell genuinely believes there’s a lesson in longevity here. One strategy he underlined was how the newcomers respond to change. In order to bypass the industrial zoning between commercial and residential spaces, for example, developers went to great lengths. They built vast mixed-use lofts, hired local artisans as cultural ambassadors, and even used adaptive reuse to circumvent a high-tech preservation order.",
-            correctHeading: 'xi',
-            reasoning: 'Paragraph D explains how gentrified pockets "survive" despite "anti-gentrification activists on both sides of the political spectrum" and "millions of dollars from housing agencies" by bypassing zoning rules ("regulatory hurdles").'
-          },
-          {
-            label: 'E',
-            text: "By contrast, many historically significant neighborhoods fail because they hesitate to adapt quickly to changing economic winds. One high-profile example is the traditional manufacturing sector, which didn’t keep up with the market and lost business to overseas factories and automated technologies. The industry has all but faded from view. Liddell argues the difference between the two environments is that gentrifying forces often have improvisation embedded into their daily development, while larger municipal bodies think of revitalization as a rigid process. “This is a governance challenge,” said Liddell. “How well cities innovate and organize is a reflection of leadership.",
-            correctHeading: 'x',
-            reasoning: 'Paragraph E contrasts "larger municipal bodies" viewing revitalization as a "rigid process" ("procedure") with gentrifying forces having "improvisation embedded into their daily development".'
-          },
-          {
-            label: 'F',
-            text: "Cash-strapped artists also use unconventional strategies to problem solve and build their studios up from scratch. This creativity and spatial innovation is often borne out of necessity, such as tight budgets. Both gentrifiers and early-adopter creatives “question zoning authority, act outside the system and see new and clever ways of inhabiting spaces,” said Vance. “Either they become renowned gallerists or displaced nomads.” And, some creatives aren’t even afraid to operate in legal grey areas in their effort to disrupt the housing marketplace. The co-founders of the warehouse living movement, for example, knowingly broke residential occupancy rules with their first illegal loft sharing, but their lifestyle paved the way for legal innovation as city regulators caught up.",
-            correctHeading: 'iii',
-            reasoning: 'Paragraph F describes "cash-strapped" ("financial necessity") "early-adopter creatives" using "unconventional strategies" and operating in "legal grey areas" (warehouse living) to establish spaces.'
-          },
-          {
-            label: 'G',
-            text: 'Vance and others believe thinking hard about spatial problem-solving before worrying about restrictions could prevent established neighborhoods falling victim to decay less restricted by tradition. In their book The Displaced Economy, Alexa Clay and Kyra Maya Phillips examine how individuals can apply that mindset to become more innovative and resilient within shifting urban structures. They studied not just aggressive developers like luxury condo builders, but others who break the rules in order to find creative solutions to their housing problems, such as people living in overcrowded tenements or bohemian squatters. They picked out five common traits among this group: the ability to hustle, pivot, provoke, occupy, and adapt.',
-            correctHeading: 'xiii',
-            reasoning: 'Paragraph G highlights "thinking hard about spatial problem-solving before worrying about restrictions" and lists the "five common traits" (hustle, pivot, provoke, occupy, adapt) for thriving in "shifting urban structures".'
-          },
-          {
-            label: 'H',
-            text: "Clay gives a local bakery entrepreneur named Mateo Ruiz as a prime example. Ruiz worked with legacy flour mills to bring heritage breads to new affluent consumers even before neighborhood foodies demanded it. Through perseverance, he eventually found a network of organic grain farmers and started selling the product via social media pop-ups. Now his company, Hearth & Heritage, sells to giant mainstream retailers like Whole Foods Market. Those on the economic fringe don’t always have the option of traditional, subsidized leases and that forces them to think more creatively about how to make a living, Clay said. They must develop grit and resilience in order to last outside the cushy confines of rent-controlled life. “In many cases a shortage of resources is the mother of spatial invention,” Clay said.",
-            correctHeading: 'vii',
-            reasoning: 'Paragraph H uses Mateo Ruiz to show how lacking "traditional, subsidized leases" ("shortage of traditional leasing options") forces fringe entrepreneurs to build "grit and resilience" and serve "new affluent consumers" ("demographics").'
-          }
-        ],
-        headings: [
-          { numeral: 'i', text: 'Real estate speculators hustle to build luxury condominiums without considering the displacement of long-term residents.' },
-          { numeral: 'ii', text: 'Despite the unacceptable nature of eviction, fringe real estate operators can teach stagnant cities how to revitalize.' },
-          { numeral: 'iii', text: 'Out of financial necessity, early-adopting creatives utilize unconventional strategies and operate in legal grey areas to establish their presence.' },
-          { numeral: 'iv', text: 'The continuous displacement of traditional manufacturing sectors leads directly to the rise of overseas factories and automated technologies.' },
-          { numeral: 'v', text: 'Just as modern cities mimic historical ones, leaders can learn aesthetic innovation and adaptability from urban renewers.' },
-          { numeral: 'vi', text: 'Escaping restrictive permits through legal loopholes demands the same determination and creative planning required in large-scale urban design.' },
-          { numeral: 'vii', text: 'A shortage of traditional leasing options forces fringe entrepreneurs to build resilience and creatively adapt their businesses to serve new affluent demographics.' },
-          { numeral: 'viii', text: 'Finding loopholes in heritage acts is the only way for bohemian artists to afford living in industrial zones.' },
-          { numeral: 'ix', text: 'Strict residential occupancy rules prevent legacy flour mills from operating within rapidly changing urban centers.' },
-          { numeral: 'x', text: 'Unlike sluggish municipal bodies that view renewal as a rigid procedure, successful transforming neighborhoods have improvisation embedded into their core development.' },
-          { numeral: 'xi', text: 'Even amidst severe political opposition and financial interventions, newly transformed districts manage to survive by cleverly responding to regulatory hurdles.' },
-          { numeral: 'xii', text: 'Subsidized leases provide a cushy environment that discourages local bakery owners from utilizing social media pop-ups.' },
-          { numeral: 'xiii', text: 'By prioritizing spatial problem-solving over being restricted by rules, individuals can adopt five key survival traits to thrive in changing urban environments.' }
         ]
       }
     ];
 
     const MODE_LABELS = {
-      all: 'All Passages (37 Qs)',
-      basic: 'Basic Level (15 Qs)',
-      medium: 'Medium Level (14 Qs)',
-      hard: 'Hard Level (8 Qs)'
+      all: 'Full Exam (15 Qs)',
+      part1: 'Part 1: Text Categories (5 Qs)',
+      part2: 'Part 2: Topic Sentences (4 Qs)',
+      part3: 'Part 3: Heading & Matching (6 Qs)'
     };
 
-    const LEADERBOARD_CACHE_KEY = 'hm_exercise_leaderboard_v1';
+    const LEADERBOARD_CACHE_KEY = 'reading_exam_leaderboard_v1';
 
     // =========================================================================
     // 2. APPLICATION STATE
@@ -1072,10 +999,10 @@
       studentName: '',
       studentClass: '',
       mode: 'all',
-      activePassages: [],
-      currentPassageIdx: 0,
-      activeParagraphLabel: 'A',
-      userAnswers: {}, // { [`${passageId}_${label}`]: numeral }
+      activeSections: [],
+      currentSectionIdx: 0,
+      activeItemId: 'p1_t1',
+      userAnswers: {}, // { [item.id]: optionCode }
       quizActive: false,
       tabSwitchCount: 0,
       lastTabEventTime: 0,
@@ -1122,15 +1049,15 @@
         .replace(/'/g, '&#39;');
     }
 
-    function getTotalQuestionsCount(passagesList) {
-      return passagesList.reduce((sum, p) => sum + p.paragraphs.length, 0);
+    function getTotalQuestionsCount(sectionsList) {
+      return sectionsList.reduce((sum, sec) => sum + sec.items.length, 0);
     }
 
-    function getAnsweredQuestionsCount(passagesList) {
+    function getAnsweredQuestionsCount(sectionsList) {
       let count = 0;
-      passagesList.forEach((p) => {
-        p.paragraphs.forEach((para) => {
-          if (state.userAnswers[`${p.id}_${para.label}`]) {
+      sectionsList.forEach((sec) => {
+        sec.items.forEach((item) => {
+          if (state.userAnswers[item.id]) {
             count += 1;
           }
         });
@@ -1199,7 +1126,6 @@
       }
     }
 
-    // Initialize with cached entries first, then subscribe to live Firestore updates
     state.leaderboardEntries = loadLocalCache();
 
     if (leaderboardRef) {
@@ -1214,9 +1140,9 @@
               name: data.name || 'Student',
               className: data.className || data.studentClass || '',
               mode: data.mode || 'all',
-              modeLabel: data.modeLabel || MODE_LABELS[data.mode] || 'All Passages',
+              modeLabel: data.modeLabel || MODE_LABELS[data.mode] || 'Full Exam',
               score: Number(data.score ?? 0),
-              total: Number(data.total ?? 37),
+              total: Number(data.total ?? 15),
               accuracy: Number(data.accuracy ?? 0),
               tabSwitches: Number(data.tabSwitches ?? 0),
               elapsedSeconds: Number(data.elapsedSeconds ?? 0)
@@ -1245,7 +1171,6 @@
       if (!state.quizActive) return;
 
       const now = Date.now();
-      // 500ms cooldown prevents double-counting when both visibilitychange and blur fire together
       if (now - state.lastTabEventTime < 500) return;
       state.lastTabEventTime = now;
 
@@ -1289,7 +1214,7 @@
     }
 
     // =========================================================================
-    // 5. SCREEN NAVIGATION & QUIZ LIFECYCLE
+    // 5. SCREEN NAVIGATION & EXAM LIFECYCLE
     // =========================================================================
     function switchScreen(targetScreen) {
       state.screen = targetScreen;
@@ -1301,7 +1226,7 @@
       if (targetScreen === 'landing') {
         tabPill.classList.add('hidden');
         tabPill.classList.remove('inline-flex');
-        document.getElementById('headerStudentBadge').textContent = 'Student Assessment • 6 Passages (37 Questions)';
+        document.getElementById('headerStudentBadge').textContent = 'Student Assessment • 3 Parts (15 Questions)';
       } else {
         tabPill.classList.remove('hidden');
         tabPill.classList.add('inline-flex');
@@ -1314,13 +1239,13 @@
 
     function startQuizSession() {
       if (state.mode === 'all') {
-        state.activePassages = [...PASSAGES];
+        state.activeSections = [...EXAM_SECTIONS];
       } else {
-        state.activePassages = PASSAGES.filter((p) => p.level === state.mode);
+        state.activeSections = EXAM_SECTIONS.filter((sec) => sec.modeKey === state.mode);
       }
 
-      state.currentPassageIdx = 0;
-      state.activeParagraphLabel = state.activePassages[0].paragraphs[0].label;
+      state.currentSectionIdx = 0;
+      state.activeItemId = state.activeSections[0].items[0].id;
       state.userAnswers = {};
       state.tabSwitchCount = 0;
       state.lastTabEventTime = 0;
@@ -1337,16 +1262,16 @@
       }, 1000);
 
       switchScreen('quiz');
-      renderQuizPassage();
+      renderQuizSection();
     }
 
     async function finishQuizSession() {
-      const totalQuestions = getTotalQuestionsCount(state.activePassages);
-      const answeredCount = getAnsweredQuestionsCount(state.activePassages);
+      const totalQuestions = getTotalQuestionsCount(state.activeSections);
+      const answeredCount = getAnsweredQuestionsCount(state.activeSections);
 
       if (answeredCount < totalQuestions && !finishQuizSession.confirmedIncomplete) {
         finishQuizSession.confirmedIncomplete = true;
-        showToast(`You have ${totalQuestions - answeredCount} unmatched paragraph(s). Tap "Finish & View Results" again to submit anyway.`, 'CHECK');
+        showToast(`You have ${totalQuestions - answeredCount} unanswered question(s). Tap "Finish & View Results" again to submit anyway.`, 'CHECK');
         setTimeout(() => {
           finishQuizSession.confirmedIncomplete = false;
         }, 5000);
@@ -1354,17 +1279,15 @@
       }
       finishQuizSession.confirmedIncomplete = false;
 
-      // Stop tracking and timer
       state.quizActive = false;
       clearInterval(state.timerInterval);
       state.elapsedSeconds = Math.max(1, Math.floor((Date.now() - state.startTimeMs) / 1000));
 
-      // Compute Score across all active passages & paragraphs
       let correctCount = 0;
-      state.activePassages.forEach((passage) => {
-        passage.paragraphs.forEach((para) => {
-          const picked = state.userAnswers[`${passage.id}_${para.label}`];
-          if (picked && picked === para.correctHeading) {
+      state.activeSections.forEach((sec) => {
+        sec.items.forEach((item) => {
+          const picked = state.userAnswers[item.id];
+          if (picked && picked === item.correctAnswer) {
             correctCount += 1;
           }
         });
@@ -1377,12 +1300,10 @@
         syncPill.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/30';
       }
 
-      // Render Results Page immediately so there is zero UI delay
       state.reviewFilter = 'attempted';
       renderResultsPage(correctCount, totalQuestions, accuracy);
       switchScreen('results');
 
-      // Save entry to Firebase Cloud Firestore (with local fallback)
       const recordData = {
         name: state.studentName,
         className: state.studentClass,
@@ -1489,7 +1410,7 @@
       if (sorted.length === 0) {
         return `
           <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            No scores recorded yet. Complete the exercise to appear on the live class leaderboard!
+            No scores recorded yet. Complete the exam to appear on the live class leaderboard!
           </div>
         `;
       }
@@ -1563,186 +1484,243 @@
     });
 
     // =========================================================================
-    // 7. RENDERING: ACTIVE QUIZ PASSAGE & HEADINGS BANK
+    // 7. RENDERING: ACTIVE EXAM SECTION & OPTIONS BANK
     // =========================================================================
-    function renderQuizPassage() {
-      const totalPassages = state.activePassages.length;
-      const passage = state.activePassages[state.currentPassageIdx];
-      if (!passage) return;
+    function renderQuizSection() {
+      const totalSections = state.activeSections.length;
+      const section = state.activeSections[state.currentSectionIdx];
+      if (!section) return;
 
-      // Ensure activeParagraphLabel belongs to the current passage
-      if (!passage.paragraphs.some((p) => p.label === state.activeParagraphLabel)) {
-        const firstUnassigned = passage.paragraphs.find((p) => !state.userAnswers[`${passage.id}_${p.label}`]);
-        state.activeParagraphLabel = firstUnassigned ? firstUnassigned.label : passage.paragraphs[0].label;
+      if (!section.items.some((item) => item.id === state.activeItemId)) {
+        const firstUnanswered = section.items.find((item) => !state.userAnswers[item.id]);
+        state.activeItemId = firstUnanswered ? firstUnanswered.id : section.items[0].id;
       }
 
-      const totalQuestions = getTotalQuestionsCount(state.activePassages);
-      const answeredCount = getAnsweredQuestionsCount(state.activePassages);
+      const activeItem = section.items.find((item) => item.id === state.activeItemId) || section.items[0];
+      const totalQuestions = getTotalQuestionsCount(state.activeSections);
+      const answeredCount = getAnsweredQuestionsCount(state.activeSections);
 
-      // Update Header Progress
-      const levelBadge = document.getElementById('quizLevelPill');
-      levelBadge.textContent = passage.levelLabel;
-      if (passage.level === 'basic') {
-        levelBadge.className = 'px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
-      } else if (passage.level === 'medium') {
-        levelBadge.className = 'px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+      // Header Progress & Badge
+      const partBadge = document.getElementById('quizLevelPill');
+      partBadge.textContent = section.partBadge;
+      if (section.modeKey === 'part1') {
+        partBadge.className = 'px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+      } else if (section.modeKey === 'part2') {
+        partBadge.className = 'px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
       } else {
-        levelBadge.className = 'px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+        partBadge.className = 'px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
       }
 
-      document.getElementById('quizProgressText').textContent = `Passage ${state.currentPassageIdx + 1} of ${totalPassages}`;
+      document.getElementById('quizProgressText').textContent = `Section ${state.currentSectionIdx + 1} of ${totalSections}`;
       document.getElementById('answeredCountText').textContent = `${answeredCount}/${totalQuestions}`;
-      document.getElementById('quizProgressBar').style.width = `${((state.currentPassageIdx + 1) / totalPassages) * 100}%`;
+      document.getElementById('quizProgressBar').style.width = `${((state.currentSectionIdx + 1) / totalSections) * 100}%`;
 
-      // Render Passage Navigator Pills
+      // Section Navigator Pills
       const navPills = document.getElementById('passageNavPills');
-      navPills.innerHTML = state.activePassages.map((pItem, idx) => {
-        const isCurrent = idx === state.currentPassageIdx;
-        const pMatched = pItem.paragraphs.filter((para) => Boolean(state.userAnswers[`${pItem.id}_${para.label}`])).length;
-        const isComplete = pMatched === pItem.paragraphs.length;
+      navPills.innerHTML = state.activeSections.map((secItem, idx) => {
+        const isCurrent = idx === state.currentSectionIdx;
+        const secMatched = secItem.items.filter((it) => Boolean(state.userAnswers[it.id])).length;
+        const isComplete = secMatched === secItem.items.length;
 
         let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
         if (isCurrent) {
           cls = 'bg-indigo-600 text-white border-indigo-600 shadow-sm';
         } else if (isComplete) {
           cls = 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700';
-        } else if (pMatched > 0) {
+        } else if (secMatched > 0) {
           cls = 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-200 border-indigo-300 dark:border-indigo-700';
         }
         return `
-          <button type="button" data-jump-passage="${idx}"
+          <button type="button" data-jump-section="${idx}"
                   class="px-3 h-8 rounded-lg text-xs font-extrabold border ${cls} shrink-0 transition flex items-center gap-1.5">
-            <span>Passage ${pItem.id}</span>
-            <span class="opacity-80 text-[11px]">(${pMatched}/${pItem.paragraphs.length})</span>
+            <span>${escapeHtml(secItem.shortNavLabel)}</span>
+            <span class="opacity-80 text-[11px]">(${secMatched}/${secItem.items.length})</span>
           </button>
         `;
       }).join('');
 
-      // Render Passage Title, Badge, & Optional Instructions
-      document.getElementById('quizPassageTitle').textContent = passage.title;
-      const firstLabel = passage.paragraphs[0].label;
-      const lastLabel = passage.paragraphs[passage.paragraphs.length - 1].label;
-      document.getElementById('quizParagraphCountBadge').textContent = `${passage.paragraphs.length} Paragraphs (${firstLabel}–${lastLabel})`;
+      // Section Title, Count Badge & Instructions
+      document.getElementById('quizPassageTitle').textContent = section.title;
+      document.getElementById('quizParagraphCountBadge').textContent = section.countBadgeText;
+      document.getElementById('quizPassageInstructions').textContent = section.instructions;
 
-      const instrBox = document.getElementById('quizPassageInstructions');
-      if (passage.instructions) {
-        instrBox.textContent = passage.instructions;
-        instrBox.classList.remove('hidden');
+      const helperHint = document.getElementById('quizHelperHint');
+      if (section.modeKey === 'part2') {
+        helperHint.innerHTML = 'Tap any paragraph card to highlight it, then click a sentence number in the right-hand panel (or tap any <strong>(1)–(10)</strong> sentence directly inside the paragraph).';
       } else {
-        instrBox.classList.add('hidden');
+        helperHint.innerHTML = 'Tap any card to highlight it, then click an option from the <strong>Options Bank</strong> on the right (or choose directly from the card\'s dropdown).';
       }
 
-      // Build map of assigned headings in this passage: { [numeral]: paragraphLabel }
-      const assignedHeadingToPara = {};
-      let passageMatchedCount = 0;
-      passage.paragraphs.forEach((para) => {
-        const chosenNumeral = state.userAnswers[`${passage.id}_${para.label}`];
-        if (chosenNumeral) {
-          assignedHeadingToPara[chosenNumeral] = para.label;
-          passageMatchedCount += 1;
+      // Map assigned options in this section: { [optionCode]: [itemLabel1, ...] }
+      const assignedOptionOwners = {};
+      let sectionAnsweredCount = 0;
+      section.items.forEach((item) => {
+        const chosenCode = state.userAnswers[item.id];
+        if (chosenCode) {
+          if (!assignedOptionOwners[chosenCode]) {
+            assignedOptionOwners[chosenCode] = [];
+          }
+          assignedOptionOwners[chosenCode].push(item.label);
+          sectionAnsweredCount += 1;
         }
       });
 
-      // Render Left Pane Paragraph Cards
+      // Render Left Pane Cards
       const cardsContainer = document.getElementById('quizParagraphCardsList');
-      cardsContainer.innerHTML = passage.paragraphs.map((para) => {
-        const isActive = para.label === state.activeParagraphLabel;
-        const selectedNumeral = state.userAnswers[`${passage.id}_${para.label}`] || '';
-        const selectedHeadingObj = passage.headings.find((h) => h.numeral === selectedNumeral);
+      cardsContainer.innerHTML = section.items.map((item) => {
+        const isActive = item.id === state.activeItemId;
+        const selectedCode = state.userAnswers[item.id] || '';
+        const selectedOptionObj = section.options.find((opt) => opt.code === selectedCode);
 
         const cardBorder = isActive
           ? 'ring-2 ring-indigo-500 border-indigo-500 bg-indigo-50/35 dark:bg-indigo-950/30'
-          : selectedNumeral
+          : selectedCode
             ? 'border-emerald-300 dark:border-emerald-800 bg-slate-50/70 dark:bg-slate-800/40'
             : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 hover:border-indigo-300 dark:hover:border-indigo-700';
 
+        const dropdownPlaceholder = section.modeKey === 'part1'
+          ? `-- Choose Category for ${item.label} --`
+          : section.modeKey === 'part2'
+            ? `-- Choose Topic Sentence for ${item.label} --`
+            : `-- Choose Heading for ${item.label} --`;
+
         const optionsHtml = [
-          `<option value="">-- Choose Heading for (${para.label}) --</option>`,
-          ...passage.headings.map((h) => {
-            const owner = assignedHeadingToPara[h.numeral];
-            const usedTag = owner && owner !== para.label ? ` [Assigned to (${owner})]` : '';
-            const selectedAttr = selectedNumeral === h.numeral ? 'selected' : '';
-            return `<option value="${h.numeral}" ${selectedAttr}>(${h.numeral}) ${escapeHtml(h.text)}${usedTag}</option>`;
+          `<option value="">${dropdownPlaceholder}</option>`,
+          ...section.options.map((opt) => {
+            const owners = assignedOptionOwners[opt.code] || [];
+            const otherOwners = owners.filter((lbl) => lbl !== item.label);
+            const usedTag = section.uniqueOptions && otherOwners.length > 0
+              ? ` [Assigned to ${otherOwners.join(', ')}]`
+              : '';
+            const selectedAttr = selectedCode === opt.code ? 'selected' : '';
+            const optionDisplay = section.modeKey === 'part2'
+              ? `Sentence ${opt.code}`
+              : `(${opt.code}) ${escapeHtml(opt.text)}${usedTag}`;
+            return `<option value="${opt.code}" ${selectedAttr}>${optionDisplay}</option>`;
           })
         ].join('');
 
+        // Body content: either multi-paragraph (Part 1), 10 interactive numbered sentences (Part 2), or single paragraph (Part 3)
+        let bodyHtml = '';
+        if (section.modeKey === 'part2' && Array.isArray(item.sentences)) {
+          const sentencesSpans = item.sentences.map((sentText, sIdx) => {
+            const sentNum = String(sIdx + 1);
+            const isSelectedSentence = selectedCode === sentNum;
+            const sentHighlight = isSelectedSentence
+              ? 'bg-indigo-600 text-white rounded-md px-1.5 py-0.5 shadow-sm'
+              : 'hover:bg-indigo-100/80 dark:hover:bg-indigo-950/70 rounded px-0.5 transition';
+            return `<span data-pick-sentence-item="${item.id}" data-pick-sentence-num="${sentNum}" class="cursor-pointer ${sentHighlight}"><strong class="${isSelectedSentence ? 'text-amber-200' : 'text-indigo-600 dark:text-indigo-400'}">(${sentNum})</strong> ${escapeHtml(sentText)}</span>`;
+          }).join(' ');
+          bodyHtml = `<p class="paragraph-body text-slate-800 dark:text-slate-100">${sentencesSpans}</p>`;
+        } else {
+          bodyHtml = `<div class="space-y-3">
+            ${item.paragraphs.map((pText) => `<p class="paragraph-body text-slate-800 dark:text-slate-100">${escapeHtml(pText)}</p>`).join('')}
+          </div>`;
+        }
+
+        // Matched Answer Summary Banner inside Card
+        let matchedBannerHtml = '';
+        if (selectedOptionObj) {
+          let bannerTitle = `Matched (${selectedOptionObj.code}):`;
+          let bannerDetail = escapeHtml(selectedOptionObj.text);
+          if (section.modeKey === 'part2' && Array.isArray(item.sentences)) {
+            const sentenceSnippet = item.sentences[Number(selectedOptionObj.code) - 1] || '';
+            bannerTitle = `Selected Topic Sentence (${selectedOptionObj.code}):`;
+            bannerDetail = `"${escapeHtml(sentenceSnippet)}"`;
+          }
+          matchedBannerHtml = `
+            <div class="p-2.5 rounded-xl bg-indigo-100/80 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800/80 text-xs text-indigo-950 dark:text-indigo-100 flex items-start justify-between gap-2">
+              <div>
+                <span class="font-extrabold">${bannerTitle}</span>
+                <span>${bannerDetail}</span>
+              </div>
+              <button type="button" data-clear-item="${item.id}" title="Clear selection"
+                      class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/80 dark:bg-slate-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 shrink-0">
+                Clear
+              </button>
+            </div>
+          `;
+        }
+
         return `
-          <div data-select-paragraph="${para.label}"
+          <div data-select-item="${item.id}"
                class="p-4 rounded-2xl border ${cardBorder} transition cursor-pointer space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
                 <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs font-extrabold ${isActive ? 'bg-indigo-600 text-white' : 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300'}">
-                  Paragraph (${para.label})
+                  ${escapeHtml(item.heading)}
                 </span>
                 ${isActive ? '<span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">Active Selection Target</span>' : ''}
               </div>
 
               <!-- Synchronized Dropdown -->
               <div class="w-full sm:w-auto sm:max-w-xs" onclick="event.stopPropagation()">
-                <label for="select_${passage.id}_${para.label}" class="sr-only">Heading for Paragraph ${para.label}</label>
-                <select id="select_${passage.id}_${para.label}" data-dropdown-paragraph="${para.label}"
+                <label for="select_${item.id}" class="sr-only">Select answer for ${escapeHtml(item.label)}</label>
+                <select id="select_${item.id}" data-dropdown-item="${item.id}"
                         class="w-full px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                   ${optionsHtml}
                 </select>
               </div>
             </div>
 
-            <p class="paragraph-body text-slate-800 dark:text-slate-100">
-              ${escapeHtml(para.text)}
-            </p>
-
-            ${selectedHeadingObj ? `
-              <div class="p-2.5 rounded-xl bg-indigo-100/80 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800/80 text-xs text-indigo-950 dark:text-indigo-100 flex items-start justify-between gap-2">
-                <div>
-                  <span class="font-extrabold">Matched Heading (${selectedHeadingObj.numeral}):</span>
-                  <span>${escapeHtml(selectedHeadingObj.text)}</span>
-                </div>
-                <button type="button" data-clear-paragraph="${para.label}" title="Clear heading match"
-                        class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/80 dark:bg-slate-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 shrink-0">
-                  Clear
-                </button>
-              </div>
-            ` : ''}
+            ${bodyHtml}
+            ${matchedBannerHtml}
           </div>
         `;
       }).join('');
 
-      // Render Right Pane Sticky Headings Bank
-      document.getElementById('activeParagraphPrompt').textContent = `Assigning to Paragraph (${state.activeParagraphLabel})`;
-      document.getElementById('passageMatchedBadge').textContent = `${passageMatchedCount} / ${passage.paragraphs.length} Matched`;
+      // Render Right Pane Sticky Options Bank
+      document.getElementById('bankSubHeader').textContent = section.bankSubHeader;
+      document.getElementById('activeParagraphPrompt').textContent = `Assigning to ${activeItem.label}`;
+      document.getElementById('passageMatchedBadge').textContent = `${sectionAnsweredCount} / ${section.items.length} Answered`;
 
-      const headingsBank = document.getElementById('headingsBankList');
-      headingsBank.innerHTML = passage.headings.map((h) => {
-        const assignedPara = assignedHeadingToPara[h.numeral];
-        const isAssignedToCurrent = assignedPara === state.activeParagraphLabel;
+      const optionsBank = document.getElementById('headingsBankList');
+      optionsBank.innerHTML = section.options.map((opt) => {
+        const owners = assignedOptionOwners[opt.code] || [];
+        const isAssignedToCurrent = state.userAnswers[activeItem.id] === opt.code;
+        const isAssignedSomewhere = owners.length > 0;
 
         let btnStyle = 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:bg-indigo-50/60 dark:hover:bg-indigo-950/50 text-slate-800 dark:text-slate-100';
         if (isAssignedToCurrent) {
           btnStyle = 'bg-indigo-600 border-indigo-600 text-white shadow-sm';
-        } else if (assignedPara) {
+        } else if (section.uniqueOptions && isAssignedSomewhere) {
           btnStyle = 'bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-slate-700 dark:text-slate-200';
         }
 
-        const numeralBadgeStyle = isAssignedToCurrent
+        const codeBadgeStyle = isAssignedToCurrent
           ? 'bg-white/20 text-white'
-          : assignedPara
+          : section.uniqueOptions && isAssignedSomewhere
             ? 'bg-emerald-600 text-white'
             : 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300';
 
+        // For Part 2, show the preview snippet of that sentence in the active paragraph!
+        let optionMainText = opt.text;
+        let optionSubPreview = '';
+        if (section.modeKey === 'part2' && Array.isArray(activeItem.sentences)) {
+          const sentPreview = activeItem.sentences[Number(opt.code) - 1] || '';
+          optionMainText = `Sentence ${opt.code}`;
+          optionSubPreview = sentPreview;
+        }
+
         return `
-          <button type="button" data-assign-heading="${h.numeral}"
+          <button type="button" data-assign-option="${opt.code}"
                   class="w-full text-left p-3 rounded-xl border ${btnStyle} transition active:scale-[0.99] flex items-start gap-2.5">
-            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${numeralBadgeStyle} shrink-0 mt-0.5">
-              ${h.numeral}
+            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${codeBadgeStyle} shrink-0 mt-0.5">
+              ${opt.code}
             </span>
             <div class="flex-1 min-w-0">
-              <div class="text-xs sm:text-[13px] font-medium leading-snug">
-                ${escapeHtml(h.text)}
+              <div class="text-xs sm:text-[13px] font-semibold leading-snug">
+                ${escapeHtml(optionMainText)}
               </div>
-              ${assignedPara ? `
+              ${optionSubPreview ? `
+                <div class="mt-0.5 text-[11px] leading-snug line-clamp-2 ${isAssignedToCurrent ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'}">
+                  "${escapeHtml(optionSubPreview)}"
+                </div>
+              ` : ''}
+              ${isAssignedSomewhere && (section.uniqueOptions || isAssignedToCurrent) ? `
                 <div class="mt-1.5">
                   <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold ${isAssignedToCurrent ? 'bg-white text-indigo-700' : 'bg-emerald-600 text-white'}">
-                    Assigned to (${assignedPara})
+                    Assigned to ${escapeHtml(owners.join(', '))}
                   </span>
                 </div>
               ` : ''}
@@ -1757,122 +1735,132 @@
       const finishBtn = document.getElementById('finishQuizBtn');
       const earlySubmitBtn = document.getElementById('earlySubmitBtn');
 
-      prevBtn.disabled = state.currentPassageIdx === 0;
-      const isLastPassage = state.currentPassageIdx === totalPassages - 1;
-      nextBtn.classList.toggle('hidden', isLastPassage);
-      finishBtn.classList.toggle('hidden', !isLastPassage);
+      prevBtn.disabled = state.currentSectionIdx === 0;
+      const isLastSection = state.currentSectionIdx === totalSections - 1;
+      nextBtn.classList.toggle('hidden', isLastSection);
+      finishBtn.classList.toggle('hidden', !isLastSection);
 
-      earlySubmitBtn.classList.toggle('hidden', isLastPassage || answeredCount < totalQuestions);
+      earlySubmitBtn.classList.toggle('hidden', isLastSection || answeredCount < totalQuestions);
     }
 
-    function assignHeadingToParagraph(passage, paragraphLabel, headingNumeral) {
-      // Remove headingNumeral from any other paragraph in this same passage to prevent duplicate assignment
-      passage.paragraphs.forEach((p) => {
-        const key = `${passage.id}_${p.label}`;
-        if (p.label !== paragraphLabel && state.userAnswers[key] === headingNumeral) {
-          delete state.userAnswers[key];
-        }
-      });
+    function assignOptionToItem(section, itemId, optionCode) {
+      // For Part 3 (Heading & Matching), keep 1-to-1 unique assignment within the passage
+      if (section.uniqueOptions && optionCode) {
+        section.items.forEach((it) => {
+          if (it.id !== itemId && state.userAnswers[it.id] === optionCode) {
+            delete state.userAnswers[it.id];
+          }
+        });
+      }
 
-      const targetKey = `${passage.id}_${paragraphLabel}`;
-      if (!headingNumeral) {
-        delete state.userAnswers[targetKey];
+      if (!optionCode) {
+        delete state.userAnswers[itemId];
       } else {
-        state.userAnswers[targetKey] = headingNumeral;
+        state.userAnswers[itemId] = optionCode;
 
-        // Automatically advance active highlight to the next unassigned paragraph in the passage
-        const currentIdx = passage.paragraphs.findIndex((p) => p.label === paragraphLabel);
-        let nextUnassigned = null;
-        for (let offset = 1; offset <= passage.paragraphs.length; offset += 1) {
-          const candidate = passage.paragraphs[(currentIdx + offset) % passage.paragraphs.length];
-          if (!state.userAnswers[`${passage.id}_${candidate.label}`]) {
-            nextUnassigned = candidate;
+        // Auto-advance active highlight to the next unanswered item in this section
+        const currentIdx = section.items.findIndex((it) => it.id === itemId);
+        let nextUnanswered = null;
+        for (let offset = 1; offset <= section.items.length; offset += 1) {
+          const candidate = section.items[(currentIdx + offset) % section.items.length];
+          if (!state.userAnswers[candidate.id]) {
+            nextUnanswered = candidate;
             break;
           }
         }
-        if (nextUnassigned) {
-          state.activeParagraphLabel = nextUnassigned.label;
+        if (nextUnanswered) {
+          state.activeItemId = nextUnanswered.id;
         }
       }
 
-      renderQuizPassage();
+      renderQuizSection();
     }
 
     // Delegated Click & Change Events inside Quiz View
     document.getElementById('quizView').addEventListener('click', (e) => {
-      const clearBtn = e.target.closest('[data-clear-paragraph]');
+      const clearBtn = e.target.closest('[data-clear-item]');
       if (clearBtn) {
         e.stopPropagation();
-        const label = clearBtn.dataset.clearParagraph;
-        const passage = state.activePassages[state.currentPassageIdx];
-        if (passage) {
-          delete state.userAnswers[`${passage.id}_${label}`];
-          state.activeParagraphLabel = label;
-          renderQuizPassage();
+        const itemId = clearBtn.dataset.clearItem;
+        delete state.userAnswers[itemId];
+        state.activeItemId = itemId;
+        renderQuizSection();
+        return;
+      }
+
+      const sentenceSpan = e.target.closest('[data-pick-sentence-item]');
+      if (sentenceSpan) {
+        e.stopPropagation();
+        const itemId = sentenceSpan.dataset.pickSentenceItem;
+        const sentNum = sentenceSpan.dataset.pickSentenceNum;
+        const section = state.activeSections[state.currentSectionIdx];
+        if (section) {
+          state.activeItemId = itemId;
+          assignOptionToItem(section, itemId, sentNum);
         }
         return;
       }
 
-      const paraCard = e.target.closest('[data-select-paragraph]');
-      if (paraCard) {
-        state.activeParagraphLabel = paraCard.dataset.selectParagraph;
-        renderQuizPassage();
+      const itemCard = e.target.closest('[data-select-item]');
+      if (itemCard) {
+        state.activeItemId = itemCard.dataset.selectItem;
+        renderQuizSection();
         return;
       }
 
-      const headingBtn = e.target.closest('[data-assign-heading]');
-      if (headingBtn) {
-        const numeral = headingBtn.dataset.assignHeading;
-        const passage = state.activePassages[state.currentPassageIdx];
-        if (passage) {
-          assignHeadingToParagraph(passage, state.activeParagraphLabel, numeral);
+      const optionBtn = e.target.closest('[data-assign-option]');
+      if (optionBtn) {
+        const code = optionBtn.dataset.assignOption;
+        const section = state.activeSections[state.currentSectionIdx];
+        if (section) {
+          assignOptionToItem(section, state.activeItemId, code);
         }
         return;
       }
 
-      const jumpTarget = e.target.closest('[data-jump-passage]');
+      const jumpTarget = e.target.closest('[data-jump-section]');
       if (jumpTarget) {
-        state.currentPassageIdx = Number(jumpTarget.dataset.jumpPassage);
-        const nextPassage = state.activePassages[state.currentPassageIdx];
-        if (nextPassage) {
-          const firstUnassigned = nextPassage.paragraphs.find((p) => !state.userAnswers[`${nextPassage.id}_${p.label}`]);
-          state.activeParagraphLabel = firstUnassigned ? firstUnassigned.label : nextPassage.paragraphs[0].label;
+        state.currentSectionIdx = Number(jumpTarget.dataset.jumpSection);
+        const nextSection = state.activeSections[state.currentSectionIdx];
+        if (nextSection) {
+          const firstUnanswered = nextSection.items.find((it) => !state.userAnswers[it.id]);
+          state.activeItemId = firstUnanswered ? firstUnanswered.id : nextSection.items[0].id;
         }
-        renderQuizPassage();
+        renderQuizSection();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
 
     document.getElementById('quizView').addEventListener('change', (e) => {
-      const dropdown = e.target.closest('[data-dropdown-paragraph]');
+      const dropdown = e.target.closest('[data-dropdown-item]');
       if (dropdown) {
-        const label = dropdown.dataset.dropdownParagraph;
-        const numeral = dropdown.value;
-        const passage = state.activePassages[state.currentPassageIdx];
-        if (passage) {
-          state.activeParagraphLabel = label;
-          assignHeadingToParagraph(passage, label, numeral);
+        const itemId = dropdown.dataset.dropdownItem;
+        const code = dropdown.value;
+        const section = state.activeSections[state.currentSectionIdx];
+        if (section) {
+          state.activeItemId = itemId;
+          assignOptionToItem(section, itemId, code);
         }
       }
     });
 
     document.getElementById('prevPassageBtn').addEventListener('click', () => {
-      if (state.currentPassageIdx > 0) {
-        state.currentPassageIdx -= 1;
-        const p = state.activePassages[state.currentPassageIdx];
-        state.activeParagraphLabel = p.paragraphs[0].label;
-        renderQuizPassage();
+      if (state.currentSectionIdx > 0) {
+        state.currentSectionIdx -= 1;
+        const sec = state.activeSections[state.currentSectionIdx];
+        state.activeItemId = sec.items[0].id;
+        renderQuizSection();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
 
     document.getElementById('nextPassageBtn').addEventListener('click', () => {
-      if (state.currentPassageIdx < state.activePassages.length - 1) {
-        state.currentPassageIdx += 1;
-        const p = state.activePassages[state.currentPassageIdx];
-        const firstUnassigned = p.paragraphs.find((para) => !state.userAnswers[`${p.id}_${para.label}`]);
-        state.activeParagraphLabel = firstUnassigned ? firstUnassigned.label : p.paragraphs[0].label;
-        renderQuizPassage();
+      if (state.currentSectionIdx < state.activeSections.length - 1) {
+        state.currentSectionIdx += 1;
+        const sec = state.activeSections[state.currentSectionIdx];
+        const firstUnanswered = sec.items.find((it) => !state.userAnswers[it.id]);
+        state.activeItemId = firstUnanswered ? firstUnanswered.id : sec.items[0].id;
+        renderQuizSection();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
@@ -1907,63 +1895,93 @@
 
     function renderResultsReviewList() {
       const container = document.getElementById('resultsReviewList');
-      const sourcePassages = state.reviewFilter === 'all' ? [...PASSAGES] : [...state.activePassages];
+      const sourceSections = state.reviewFilter === 'all' ? [...EXAM_SECTIONS] : [...state.activeSections];
 
       const renderedBlocks = [];
 
-      sourcePassages.forEach((passage) => {
-        const filteredParagraphs = passage.paragraphs.filter((para) => {
+      sourceSections.forEach((section) => {
+        const filteredItems = section.items.filter((item) => {
           if (state.reviewFilter !== 'missed') return true;
-          const userPick = state.userAnswers[`${passage.id}_${para.label}`];
-          return userPick !== para.correctHeading;
+          const userPick = state.userAnswers[item.id];
+          return userPick !== item.correctAnswer;
         });
 
-        if (filteredParagraphs.length === 0) return;
+        if (filteredItems.length === 0) return;
 
-        const headingMap = {};
-        passage.headings.forEach((h) => {
-          headingMap[h.numeral] = h.text;
+        const optionMap = {};
+        section.options.forEach((opt) => {
+          optionMap[opt.code] = opt.text;
         });
 
-        const paraItemsHtml = filteredParagraphs.map((para) => {
-          const userPick = state.userAnswers[`${passage.id}_${para.label}`];
+        const itemsHtml = filteredItems.map((item) => {
+          const userPick = state.userAnswers[item.id];
           const wasAttempted = Boolean(userPick);
-          const isCorrect = wasAttempted && userPick === para.correctHeading;
+          const isCorrect = wasAttempted && userPick === item.correctAnswer;
 
           let statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Reference</span>`;
           if (wasAttempted) {
             statusBadge = isCorrect
               ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Correct (${userPick})</span>`
               : `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">Incorrect (Selected ${userPick})</span>`;
-          } else if (state.activePassages.some((ap) => ap.id === passage.id)) {
+          } else if (state.activeSections.some((as) => as.id === section.id)) {
             statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Unanswered</span>`;
           }
+
+          // Render passage body for review
+          let passageReviewBody = '';
+          if (section.modeKey === 'part2' && Array.isArray(item.sentences)) {
+            const highlightedSentences = item.sentences.map((sText, idx) => {
+              const num = String(idx + 1);
+              const isKeySent = num === item.correctAnswer;
+              const isWrongUserSent = wasAttempted && !isCorrect && num === userPick;
+              let spanClass = '';
+              if (isKeySent) {
+                spanClass = 'bg-emerald-100/90 dark:bg-emerald-950/80 text-emerald-950 dark:text-emerald-100 rounded px-1 font-medium';
+              } else if (isWrongUserSent) {
+                spanClass = 'bg-rose-100/90 dark:bg-rose-950/70 text-rose-950 dark:text-rose-200 rounded px-1 line-through decoration-rose-400';
+              }
+              return `<span class="${spanClass}"><strong>(${num})</strong> ${escapeHtml(sText)}</span>`;
+            }).join(' ');
+            passageReviewBody = `<p class="paragraph-body text-slate-800 dark:text-slate-100">${highlightedSentences}</p>`;
+          } else {
+            passageReviewBody = `<div class="space-y-2.5">
+              ${item.paragraphs.map((pText) => `<p class="paragraph-body text-slate-800 dark:text-slate-100">${escapeHtml(pText)}</p>`).join('')}
+            </div>`;
+          }
+
+          const keyLabelText = section.modeKey === 'part2' && Array.isArray(item.sentences)
+            ? `${optionMap[item.correctAnswer]} — "${item.sentences[Number(item.correctAnswer) - 1]}"`
+            : `(${item.correctAnswer}) ${optionMap[item.correctAnswer] || ''}`;
+
+          const wrongUserText = wasAttempted && !isCorrect
+            ? (section.modeKey === 'part2' && Array.isArray(item.sentences)
+                ? `${optionMap[userPick] || `Sentence ${userPick}`} — "${item.sentences[Number(userPick) - 1] || ''}"`
+                : `(${userPick}) ${optionMap[userPick] || ''}`)
+            : '';
 
           return `
             <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
-                  Paragraph (${para.label})
+                  ${escapeHtml(item.heading)}
                 </span>
                 ${statusBadge}
               </div>
 
-              <p class="paragraph-body text-slate-800 dark:text-slate-100">
-                ${escapeHtml(para.text)}
-              </p>
+              ${passageReviewBody}
 
               ${wasAttempted && !isCorrect ? `
                 <div class="p-3 rounded-xl bg-rose-50/90 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-xs text-rose-950 dark:text-rose-200">
-                  <strong>Your Selection (${userPick}):</strong> ${escapeHtml(headingMap[userPick] || '')}
+                  <strong>Your Selection:</strong> ${escapeHtml(wrongUserText)}
                 </div>
               ` : ''}
 
               <div class="p-3.5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-xs sm:text-sm space-y-1">
                 <div class="font-extrabold text-emerald-900 dark:text-emerald-200">
-                  Key Answer: (${para.correctHeading}) ${escapeHtml(headingMap[para.correctHeading] || '')}
+                  Key Answer: ${escapeHtml(keyLabelText)}
                 </div>
                 <p class="text-emerald-950/90 dark:text-emerald-100/90 leading-relaxed">
-                  <strong>Reasoning:</strong> ${escapeHtml(para.reasoning)}
+                  <strong>Reasoning:</strong> ${escapeHtml(item.reasoning)}
                 </p>
               </div>
             </div>
@@ -1974,14 +1992,14 @@
           <div class="p-4 sm:p-5 rounded-3xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/80 dark:border-slate-700/80">
               <h4 class="text-base sm:text-lg font-extrabold text-indigo-600 dark:text-indigo-400">
-                ${escapeHtml(passage.title)}
+                ${escapeHtml(section.title)}
               </h4>
               <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
-                ${passage.levelLabel}
+                ${escapeHtml(section.partBadge)}
               </span>
             </div>
             <div class="space-y-4">
-              ${paraItemsHtml}
+              ${itemsHtml}
             </div>
           </div>
         `);
@@ -1990,7 +2008,7 @@
       if (renderedBlocks.length === 0) {
         container.innerHTML = `
           <div class="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-center text-sm font-bold text-emerald-800 dark:text-emerald-200">
-            Perfect score on this set! Zero missed paragraphs.
+            Perfect score on this set! Zero missed questions.
           </div>
         `;
         return;
@@ -2015,7 +2033,7 @@
 
     // Restart Buttons on Results Page
     document.getElementById('restartSameStudentBtn').addEventListener('click', () => {
-      showToast(`Restarting exercise for ${state.studentName}...`, 'RESTART');
+      showToast(`Restarting exam for ${state.studentName}...`, 'RESTART');
       startQuizSession();
     });
 
@@ -2048,7 +2066,7 @@
           const snap = await getDocs(leaderboardRef);
           const deletions = [];
           snap.forEach((docItem) => {
-            deletions.push(deleteDoc(doc(db, 'heading_matching_leaderboard', docItem.id)));
+            deletions.push(deleteDoc(doc(db, 'reading_exam_leaderboard', docItem.id)));
           });
           await Promise.all(deletions);
           state.leaderboardEntries = [];
