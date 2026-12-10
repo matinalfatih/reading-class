@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Topic Sentence Identification Exercise</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --reader-font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .paragraph-body {
+      font-size: var(--reader-font-size);
+      line-height: 1.75;
+    }
+
+    /* Hide scrollbars on horizontal navigator strips while keeping touch scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Interactive sentence spans inside paragraphs */
+    .sentence-span {
+      border-radius: 0.375rem;
+      padding: 0.12rem 0.28rem;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      cursor: pointer;
+    }
+    .sentence-span:hover {
+      background-color: rgba(99, 102, 241, 0.12);
+    }
+    .dark .sentence-span:hover {
+      background-color: rgba(129, 140, 248, 0.2);
+    }
+
+    .sentence-selected {
+      background-color: rgba(79, 70, 229, 0.18) !important;
+      box-shadow: inset 0 -2px 0 #4f46e5;
+    }
+    .dark .sentence-selected {
+      background-color: rgba(99, 102, 241, 0.32) !important;
+      box-shadow: inset 0 -2px 0 #818cf8;
+    }
+
+    .sentence-correct-review {
+      background-color: rgba(16, 185, 129, 0.2) !important;
+      box-shadow: inset 0 -2px 0 #10b981;
+    }
+    .dark .sentence-correct-review {
+      background-color: rgba(16, 185, 129, 0.28) !important;
+    }
+
+    .sentence-wrong-review {
+      background-color: rgba(244, 63, 94, 0.18) !important;
+      box-shadow: inset 0 -2px 0 #f43f5e;
+    }
+    .dark .sentence-wrong-review {
+      background-color: rgba(244, 63, 94, 0.26) !important;
+    }
+
+    /* Landscape Split-Screen Layout during Active Quiz */
+    @media (orientation: landscape) and (min-width: 768px) {
+      .quiz-split-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.85fr;
+        gap: 1.25rem;
+        align-items: start;
+      }
+      .quiz-controls-pane {
+        position: sticky;
+        top: 5.5rem;
+      }
+    }
+
+    /* Explicit Forced Landscape Split-View Class (works on phones & desktop preview) */
+    body.force-landscape-view .quiz-split-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    body.force-landscape-view .quiz-controls-pane {
+      position: sticky;
+      top: 5.25rem;
+    }
+
+    /* Print optimization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .quiz-split-grid {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" role="status" aria-live="polite"
+       class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] sm:max-w-lg px-4 py-3 rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-2xl border border-slate-700 dark:border-slate-300 flex items-center gap-2.5">
+    <span id="toastBadge" class="px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-extrabold text-xs shrink-0">NOTICE</span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Tab Switch Warning Modal (Shown when student leaves/returns from another tab during active quiz) -->
+  <div id="tabWarningOverlay" role="dialog" aria-modal="true" aria-labelledby="tabWarningTitle"
+       class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-500 p-5 sm:p-6 shadow-2xl text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <div>
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 mb-1">
+          Tab Switch Detected
+        </span>
+        <h2 id="tabWarningTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+          Window Departure Recorded
+        </h2>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          You left the exercise tab or window. This action has been recorded and will be synced to your final results and class leaderboard.
+        </p>
+      </div>
+      <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+        <span class="text-xs font-semibold text-amber-900 dark:text-amber-200">Total Tab Switches Recorded: </span>
+        <span id="modalTabSwitchCount" class="text-base font-extrabold text-rose-600 dark:text-rose-400">1</span>
+      </div>
+      <button type="button" id="dismissTabWarningBtn"
+              class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm active:scale-[0.99] transition">
+        Return to Exercise
+      </button>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog for Clearing Leaderboard -->
+  <div id="clearConfirmOverlay" role="dialog" aria-modal="true"
+       class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-5 shadow-2xl space-y-4">
+      <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Clear Class Leaderboard?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+        This will attempt to clear saved leaderboard entries. Note: If Firestore delete rules are locked for students, remove entries directly in the Firebase Console.
+      </p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="cancelClearBtn"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Cancel
+        </button>
+        <button type="button" id="confirmClearBtn"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
+          Yes, Clear Records
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Utility Bar -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: App Title & Student Pill -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+          TS
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate text-slate-900 dark:text-white">
+            Topic Sentence Exercise
+          </h1>
+          <p id="headerStudentBadge" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+            Student Assessment &bull; 15 Paragraphs
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Live Tab Switch Counter + Reader Controls -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <!-- Live Tab Switch Pill (Visible during Quiz & Results) -->
+        <div id="liveTabCounterPill"
+             class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          <span class="w-2 h-2 rounded-full bg-current"></span>
+          <span>Tab Switches: <strong id="headerTabCount">0</strong></span>
+        </div>
+
+        <!-- Font Size Controls -->
+        <div class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700" role="group" aria-label="Font size controls">
+          <button type="button" id="fontDecBtn" title="Decrease text size"
+                  class="px-2.5 py-1.5 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700 active:scale-95 transition">
+            A-
+          </button>
+          <span id="fontSizeLabel" class="px-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 select-none">16px</span>
+          <button type="button" id="fontIncBtn" title="Increase text size"
+                  class="px-2.5 py-1.5 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700 active:scale-95 transition">
+            A+
+          </button>
+        </div>
+
+        <!-- Landscape Mode Toggle -->
+        <button type="button" id="landscapeBtn" aria-pressed="false"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 active:scale-95 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="6" width="20" height="12" rx="2.5"></rect>
+            <path d="M12 6v12"></path>
+          </svg>
+          <span id="landscapeBtnLabel">Landscape</span>
+        </button>
+
+        <!-- Full Screen Toggle -->
+        <button type="button" id="fullscreenBtn" aria-pressed="false"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm active:scale-95 transition">
+          <svg id="fsExpandIcon" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          <svg id="fsCompressIcon" class="w-4 h-4 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"></path>
+          </svg>
+          <span id="fullscreenBtnLabel">Full Screen</span>
+        </button>
+
+        <!-- Light/Dark Theme Toggle -->
+        <button type="button" id="themeToggleBtn" title="Toggle theme"
+                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 active:scale-95 transition"
+                aria-label="Toggle color theme">
+          <svg id="sunIcon" class="w-4 h-4 hidden text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: LANDING PAGE (STUDENT REGISTRATION & LEVEL SELECTION)         -->
+  <!-- ===================================================================== -->
+  <section id="landingView" class="max-w-2xl mx-auto px-4 py-6 sm:py-10 space-y-6">
+    <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <!-- Top Hero Banner -->
+      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-7 text-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/15 backdrop-blur-sm">
+            Reading Comprehension Assessment
+          </span>
+          <span id="firebaseStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 text-white">
+            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+            <span>Connecting Cloud...</span>
+          </span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Topic Sentence Identification
+        </h2>
+        <p class="mt-1.5 text-xs sm:text-sm text-indigo-100 leading-relaxed">
+          Identify the Topic Sentence (<span class="font-semibold text-white">Specific Topic + Controlling Idea</span>) in each paragraph. All topic sentences are written without gerunds.
+        </p>
+      </div>
+
+      <!-- Student Registration Form -->
+      <form id="startForm" class="p-6 sm:p-7 space-y-5" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Full Name Input -->
+          <div>
+            <label for="studentNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+              Full Name <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="studentNameInput" required autocomplete="name"
+                   placeholder="e.g., Amina Putri"
+                   class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+            <p id="nameErrorMsg" class="hidden mt-1 text-xs font-semibold text-rose-600 dark:text-rose-400">
+              Please enter your full name.
+            </p>
+          </div>
+
+          <!-- Class / Grade Input -->
+          <div>
+            <label for="studentClassInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+              Class / Grade <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="studentClassInput" required
+                   placeholder="e.g., Grade 8A or English 101"
+                   class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+            <p id="classErrorMsg" class="hidden mt-1 text-xs font-semibold text-rose-600 dark:text-rose-400">
+              Please enter your class or grade.
+            </p>
+          </div>
+        </div>
+
+        <!-- Exercise Mode / Level Selection -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
+            Select Exercise Level
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label="Select Exercise Level">
+            <label class="mode-option cursor-pointer flex items-center justify-between p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 transition">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="quizMode" value="all" checked class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
+                <div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">All Levels</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Paragraphs 1–15</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white">15 Qs</span>
+            </label>
+
+            <label class="mode-option cursor-pointer flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="quizMode" value="basic" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
+                <div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">Basic Only</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Paragraphs 1–5</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">5 Qs</span>
+            </label>
+
+            <label class="mode-option cursor-pointer flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="quizMode" value="medium" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
+                <div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">Medium Only</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Paragraphs 6–10</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">5 Qs</span>
+            </label>
+
+            <label class="mode-option cursor-pointer flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="quizMode" value="hard" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
+                <div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">Hard Only</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Paragraphs 11–15</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">5 Qs</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tab Switch Monitoring Notice -->
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 flex items-start gap-3">
+          <svg class="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <div class="text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+            <strong class="font-bold">Academic Integrity Notice:</strong> Switching browser tabs or leaving this window during the exercise is automatically monitored and counted. Your final tab-switch count will be synced to your results card and live class leaderboard.
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pt-1 flex flex-col sm:flex-row gap-3">
+          <button type="submit"
+                  class="flex-1 py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-md shadow-indigo-600/20 active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <span>Start Exercise</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14m-6-6 6 6-6 6"></path>
+            </svg>
+          </button>
+
+          <button type="button" id="viewLandingLeaderboardBtn"
+                  class="py-3.5 px-5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-sm border border-slate-200 dark:border-slate-700 active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path>
+            </svg>
+            <span>Live Leaderboard</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Collapsible Leaderboard Preview Drawer on Landing Page -->
+    <div id="landingLeaderboardCard" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Live Class Leaderboard</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Ranked by Score, Fewest Tab Switches, and Time</p>
+        </div>
+        <button type="button" id="closeLandingLeaderboardBtn"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          Close
+        </button>
+      </div>
+      <div id="landingLeaderboardBody"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: ACTIVE INTERACTIVE QUIZ SCREEN                                -->
+  <!-- ===================================================================== -->
+  <section id="quizView" class="hidden max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
+    <!-- Top Progress & Question Navigator Strip -->
+    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span id="quizLevelPill" class="px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+            BASIC LEVEL
+          </span>
+          <span id="quizProgressText" class="font-bold text-slate-700 dark:text-slate-200">
+            Question 1 of 15
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 font-semibold">
+          <span>Answered: <strong id="answeredCountText" class="text-slate-900 dark:text-white">0/15</strong></span>
+          <span>Time: <strong id="quizTimerText" class="font-mono text-slate-900 dark:text-white">00:00</strong></span>
+        </div>
+      </div>
+
+      <!-- Visual Progress Bar -->
+      <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+        <div id="quizProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 6.66%"></div>
+      </div>
+
+      <!-- Horizontal Touch Question Pills -->
+      <div id="questionNavPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Main Split-Screen Container (Paragraph Left, Controls Right in Landscape) -->
+    <div class="quiz-split-grid space-y-4 md:space-y-0">
+      <!-- Left Pane: Paragraph Passage -->
+      <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+          <h2 id="quizParagraphHeading" class="text-base sm:text-lg font-extrabold text-indigo-600 dark:text-indigo-400">
+            Paragraph 1
+          </h2>
+          <span id="quizSentenceCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            5 Sentences
+          </span>
+        </div>
+
+        <p class="text-xs text-slate-500 dark:text-slate-400 italic">
+          Tap the <strong>Topic Sentence</strong> directly in the text below, or select its sentence number on the control panel.
+        </p>
+
+        <div id="quizParagraphText" class="paragraph-body text-slate-800 dark:text-slate-100 pt-1">
+          <!-- Clickable numbered sentences injected here -->
+        </div>
+      </article>
+
+      <!-- Right Pane: Sentence Choice Buttons & Navigation -->
+      <aside class="quiz-controls-pane rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
+            Select Topic Sentence
+          </span>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">
+            Which sentence states the Specific Topic + Controlling Idea?
+          </h3>
+        </div>
+
+        <!-- Touch-Sized Sentence Number Buttons -->
+        <div id="sentenceChoiceGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+          <!-- Buttons (1)..(N) injected here -->
+        </div>
+
+        <!-- Current Selection Preview Box -->
+        <div id="selectedPreviewBox" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 min-h-[3.5rem] flex items-center">
+          No sentence selected yet. Tap a sentence number above.
+        </div>
+
+        <!-- Prev / Next / Finish Controls -->
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <button type="button" id="prevQuestionBtn"
+                  class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none active:scale-95 transition">
+            &larr; Previous
+          </button>
+
+          <button type="button" id="nextQuestionBtn"
+                  class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm active:scale-95 transition">
+            Next Question &rarr;
+          </button>
+
+          <button type="button" id="finishQuizBtn"
+                  class="hidden flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 active:scale-95 transition">
+            Finish &amp; View Results
+          </button>
+        </div>
+
+        <!-- Early Submit Option if All Answered -->
+        <button type="button" id="earlySubmitBtn"
+                class="hidden w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition">
+          All Questions Answered &mdash; Submit Now
+        </button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: FINAL RESULTS PAGE (SUMMARY, LEADERBOARD, KEY & RESTART)    -->
+  <!-- ===================================================================== -->
+  <section id="resultsView" class="hidden max-w-6xl mx-auto px-3 sm:px-5 py-6 sm:py-8 space-y-8">
+
+    <!-- 1. Student Summary Card -->
+    <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 to-indigo-950 px-5 sm:px-7 py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
+              Assessment Complete
+            </span>
+            <span id="syncStatusPill" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">
+              Synced to Cloud
+            </span>
+          </div>
+          <h2 id="resStudentName" class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Student Name
+          </h2>
+          <p id="resStudentMeta" class="text-xs sm:text-sm text-indigo-200 mt-0.5">
+            Class: Grade 8A &bull; Mode: All Levels (15 Questions)
+          </p>
+        </div>
+
+        <!-- Prominent Tab Switch Count Indicator -->
+        <div id="resTabSwitchBadge"
+             class="self-start sm:self-center px-4 py-3 rounded-2xl border flex items-center gap-3 bg-emerald-950/70 border-emerald-500/50 text-emerald-200">
+          <div class="text-left">
+            <div class="text-[11px] uppercase tracking-wider font-bold opacity-80">Tab Switch Count</div>
+            <div id="resTabSwitchText" class="text-lg sm:text-xl font-extrabold">0 Tab Switches</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score Metrics Grid -->
+      <div class="p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Final Score</div>
+          <div id="resScoreValue" class="mt-1 text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">
+            0 / 15
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Accuracy</div>
+          <div id="resAccuracyValue" class="mt-1 text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
+            0%
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Time Elapsed</div>
+          <div id="resTimeValue" class="mt-1 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">
+            00:00
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Tab Switches</div>
+          <div id="resTabCountNumeric" class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            0
+          </div>
+        </div>
+      </div>
+
+      <!-- Restart Options Bar -->
+      <div class="no-print px-5 sm:px-6 pb-6 flex flex-col sm:flex-row gap-3">
+        <button type="button" id="restartSameStudentBtn"
+                class="flex-1 py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Restart Exercise (Same Student)</span>
+        </button>
+
+        <button type="button" id="newStudentBtn"
+                class="flex-1 py-3.5 px-5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-extrabold text-sm border border-slate-200 dark:border-slate-700 active:scale-[0.99] transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <line x1="19" y1="8" x2="19" y2="14"></line>
+            <line x1="22" y1="11" x2="16" y2="11"></line>
+          </svg>
+          <span>New Student / Back to Landing Page</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Live Cloud Class Leaderboard Section -->
+    <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              Class Rankings
+            </span>
+            <span id="resultsLiveDot" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Live Firestore</span>
+            </span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+            Leaderboard
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Updates automatically across all devices &bull; Sorted by highest accuracy &amp; score, fewest tab switches, and fastest time.
+          </p>
+        </div>
+
+        <button type="button" id="clearLeaderboardBtn"
+                class="no-print px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800/70 transition">
+          Reset Leaderboard
+        </button>
+      </div>
+
+      <div id="resultsLeaderboardContainer">
+        <!-- Ranked table/cards injected here -->
+      </div>
+    </div>
+
+    <!-- 3. Complete Key Answer & Detailed Reasoning -->
+    <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Review &amp; Explanations
+          </span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+            Key Answer &amp; Detailed Reasoning
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Compare your selected sentence against the highlighted Topic Sentence and read the reasoning.
+          </p>
+        </div>
+
+        <!-- Review Filter Buttons -->
+        <div class="no-print flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-review-filter="attempted"
+                  class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">
+            My Attempted Set
+          </button>
+          <button type="button" data-review-filter="all"
+                  class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+            All 15 Paragraphs
+          </button>
+          <button type="button" data-review-filter="missed"
+                  class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+            Missed Only
+          </button>
+        </div>
+      </div>
+
+      <div id="resultsReviewList" class="space-y-5">
+        <!-- Full paragraph reviews with highlighted topic sentence + reasoning injected here -->
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE SDK + APPLICATION LOGIC                                      -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      getDocs,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+    // =========================================================================
+    // 0. FIREBASE INITIALIZATION (PROJECT: reading-assignment-345f7)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDIGFBmXteBqS38p8kdHce_T-5Npo4Mdfw",
+      authDomain: "reading-assignment-345f7.firebaseapp.com",
+      projectId: "reading-assignment-345f7",
+      storageBucket: "reading-assignment-345f7.firebasestorage.app",
+      messagingSenderId: "638296447515",
+      appId: "1:638296447515:web:4554fe53c68fca984ff6be",
+      measurementId: "G-S6QK5K2NH0"
+    };
+
+    let db = null;
+    let leaderboardRef = null;
+    let isCloudConnected = false;
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      leaderboardRef = collection(db, 'leaderboard');
+    } catch (initError) {
+      console.error('Firebase initialization failed:', initError);
+    }
+
+    // =========================================================================
+    // 1. EXACT 15 TOPIC SENTENCE PARAGRAPHS (GERUND-FREE TOPIC SENTENCES)
+    // =========================================================================
+    const PARAGRAPHS = [
+      // BASIC LEVEL (Paragraphs 1–5)
+      {
+        id: 1,
+        level: 'basic',
+        levelLabel: 'Basic Level',
+        sentences: [
+          'Many kids think that candy and soda give them quick energy before class.',
+          'However, a healthy morning meal gives students steady energy and better focus at school.',
+          'Foods like eggs, oatmeal, and fruit fuel the brain for several hours.',
+          'Students who eat breakfast remember lessons more easily than hungry classmates.',
+          'A nutritious start each morning therefore helps learners perform their best.'
+        ],
+        correctSentence: 2,
+        reasoning: 'Sentence 1 presents a common myth about candy and soda. Sentence 2 pivots with "However" and uses a noun subject ("a healthy morning meal", avoiding gerunds) to state the main claim supported by Sentences 3–5.'
+      },
+      {
+        id: 2,
+        level: 'basic',
+        levelLabel: 'Basic Level',
+        sentences: [
+          'Some schools only teach science from thick textbooks inside a classroom.',
+          'Students often find it hard to picture how seeds grow without seeing real plants.',
+          'School gardens teach children practical science skills and good nutrition habits.',
+          'Learners water the soil, measure plant height, and observe insects every week.',
+          'They also enjoy fresh vegetables that they grew with their own hands.'
+        ],
+        correctSentence: 3,
+        reasoning: 'Sentences 1 and 2 introduce the problem of textbook-only science lessons. Sentence 3 introduces the solution using a plural noun subject ("School gardens"), supported by examples in Sentences 4–5.'
+      },
+      {
+        id: 3,
+        level: 'basic',
+        levelLabel: 'Basic Level',
+        sentences: [
+          'Researchers observed two groups of fourth-grade students during their afternoon classes.',
+          'One group sat at their desks all day without any outdoor recess.',
+          'The other group played active games outside for twenty minutes after lunch.',
+          'The active students paid closer attention and finished their math worksheets faster.',
+          'Regular physical play helps young learners stay active and feel happier during the school day.'
+        ],
+        correctSentence: 5,
+        reasoning: 'Sentences 1–4 present an inductive classroom comparison step-by-step, leading to the main conclusion in Sentence 5.'
+      },
+      {
+        id: 4,
+        level: 'basic',
+        levelLabel: 'Basic Level',
+        sentences: [
+          'Many small towns do not have a large bookstore or a local library nearby.',
+          'Buying brand-new paper books can also be expensive for families with several children.',
+          'Digital library apps make free books easy to read for students in small towns.',
+          'With a phone or tablet, readers can borrow thousands of stories from home in seconds.',
+          'These apps even include built-in dictionaries to help students learn new words.'
+        ],
+        correctSentence: 3,
+        reasoning: 'Sentences 1 and 2 explain the lack of bookstores and high book costs in small towns; Sentence 3 introduces the central claim about digital library apps, supported by Sentences 4–5.'
+      },
+      {
+        id: 5,
+        level: 'basic',
+        levelLabel: 'Basic Level',
+        sentences: [
+          'Class pets help elementary students learn daily responsibility and kindness.',
+          'Students take turns refilling the water bowl and measuring food for a classroom hamster or fish.',
+          'These simple chores teach children that living creatures depend on consistent care.',
+          'Learners also practice gentle behavior and quiet voices so they do not frighten the animal.',
+          'Caring for a small animal builds valuable life habits in young classrooms.'
+        ],
+        correctSentence: 1,
+        reasoning: 'Sentence 1 states the topic ("Class pets") and two controlling ideas ("daily responsibility" and "kindness") upfront, which Sentences 2–4 develop in order.'
+      },
+
+      // MEDIUM LEVEL (Paragraphs 6–10)
+      {
+        id: 6,
+        level: 'medium',
+        levelLabel: 'Medium Level',
+        sentences: [
+          'Many students believe that pulling an all-nighter before an exam helps them cram more facts into their brains.',
+          'However, a consistent nighttime sleep schedule serves as the primary foundation for long-term memory consolidation and cognitive alertness.',
+          'During deep sleep cycles, the brain transfers newly acquired information from temporary storage into permanent neural networks.',
+          'Sleep deprivation interrupts this vital transfer process and impairs recall accuracy on the following morning.',
+          'Furthermore, rested learners demonstrate stronger problem-solving abilities when faced with unfamiliar analytical questions.',
+          'Research consistently shows that students who sleep seven to eight hours outperform peers who sacrifice rest for late-night review.',
+          'A regular bedtime routine therefore maximizes academic retention far more effectively than last-minute cramming.'
+        ],
+        correctSentence: 2,
+        reasoning: 'Sentence 1 introduces the misconception of cramming; Sentence 2 pivots with "However" to state the main claim, supported by sleep-cycle mechanics in Sentences 3–7.'
+      },
+      {
+        id: 7,
+        level: 'medium',
+        levelLabel: 'Medium Level',
+        sentences: [
+          'Rapid urban expansion has consumed vast stretches of fertile farmland surrounding major metropolitan cities.',
+          'Consequently, fresh produce must travel hundreds of miles by refrigerated truck before reaching neighborhood grocery stores.',
+          'Long-distance food transport increases retail prices while generating substantial carbon emissions along highway corridors.',
+          'Urban vertical farms offer a practical solution to fresh food shortages in densely populated metropolitan areas.',
+          'These indoor facilities grow leafy greens and herbs on stacked hydroponic shelves inside repurposed city warehouses.',
+          'Because vertical farms operate year-round without soil or pesticides, they yield crops in a fraction of the space required by conventional fields.',
+          'Local harvests can then reach city residents within hours, reducing spoilage and strengthening urban food security.'
+        ],
+        correctSentence: 4,
+        reasoning: 'Sentences 1–3 outline farmland loss and long-distance shipping emissions; Sentence 4 presents the central solution, supported by Sentences 5–7.'
+      },
+      {
+        id: 8,
+        level: 'medium',
+        levelLabel: 'Medium Level',
+        sentences: [
+          'Neuroscientists have spent decades comparing cognitive development between monolingual and bilingual children.',
+          'In controlled laboratory tasks, researchers asked participants to sort colored shapes while ignoring conflicting visual cues.',
+          'Children who spoke two languages switched between rules noticeably faster than peers who spoke only one language.',
+          'Brain imaging scans also revealed heightened activity in the prefrontal cortex, the region responsible for attention control and planning.',
+          'Beyond cognitive flexibility, dual-language students demonstrated greater empathy when interpreting a speaker\'s intended meaning in social scenarios.',
+          'Early exposure to multiple linguistic systems equips children to navigate diverse perspectives with ease.',
+          'Bilingual education significantly strengthens executive brain function and cultural adaptability in young learners.'
+        ],
+        correctSentence: 7,
+        reasoning: 'Sentences 1–6 build inductive evidence from laboratory tasks, brain scans, and empathy observations before Sentence 7 synthesizes the overarching claim at the end.'
+      },
+      {
+        id: 9,
+        level: 'medium',
+        levelLabel: 'Medium Level',
+        sentences: [
+          'Severe droughts have depleted freshwater reservoirs across many arid coastal regions over the past twenty years.',
+          'Traditional water conservation policies, such as lawn watering bans, only slow down municipal depletion rates temporarily.',
+          'Older seawater treatment plants struggled to fill this gap because they consumed massive amounts of fossil-fuel electricity.',
+          'Engineers have recently paired reverse-osmosis filtration units with dedicated coastal solar arrays to solve this energy bottleneck.',
+          'Modern desalination plants powered by solar energy provide coastal cities with a reliable supply of clean freshwater.',
+          'These facilities convert abundant ocean water into potable drinking supplies without generating greenhouse gas emissions.',
+          'Coastal municipalities can thus protect residents against prolonged dry spells while meeting strict climate targets.'
+        ],
+        correctSentence: 5,
+        reasoning: 'Sentences 1–4 detail drought history and engineering developments; Sentence 5 declares the core claim, supported by Sentences 6–7.'
+      },
+      {
+        id: 10,
+        level: 'medium',
+        levelLabel: 'Medium Level',
+        sentences: [
+          'Community libraries serve as vital hubs for digital access and lifelong literacy across rural neighborhoods.',
+          'Many low-income households in remote towns lack affordable high-speed internet subscriptions or personal computers at home.',
+          'Local libraries bridge this gap by offering free broadband workstations where residents can apply for jobs and complete online coursework.',
+          'Librarians also host weekly workshops that teach older adults how to navigate telehealth portals and spot online scams.',
+          'For young children, free story hours and summer reading programs build foundational vocabulary before kindergarten begins.',
+          'Furthermore, lending collections give families access to thousands of books and educational tools at zero personal cost.',
+          'Public library branches remain indispensable anchors of educational equity in underserved communities.'
+        ],
+        correctSentence: 1,
+        reasoning: 'Sentence 1 opens with the topic and two controlling ideas ("digital access" and "lifelong literacy"), which Sentences 2–4 and 5–7 develop systematically.'
+      },
+
+      // HARD LEVEL (Paragraphs 11–15)
+      {
+        id: 11,
+        level: 'hard',
+        levelLabel: 'Hard Level',
+        sentences: [
+          'Classical economic models long assumed that human consumers evaluate financial choices through purely rational cost-benefit calculations.',
+          'Early market theorists argued that transparent price labels alone would eliminate impulsive household debt.',
+          'Behavioral economics demonstrates that predictable cognitive biases systematically distort personal financial decisions.',
+          'For instance, loss aversion causes investors to hold onto declining stocks far longer than objective risk analysis justifies.',
+          'Similarly, present bias leads individuals to favor immediate retail gratification over compound retirement savings.',
+          'Mental accounting further complicates budgets when people treat tax refunds differently from regular paycheck income.',
+          'Even highly educated professionals fall prey to framing effects when identical investment fees appear as percentages rather than dollar totals.',
+          'Policy architects must therefore design default enrollment systems that account for human psychological limitations.'
+        ],
+        correctSentence: 3,
+        reasoning: 'Sentences 1–2 set up the classical economic assumption; Sentence 3 introduces the core thesis, which Sentences 4–7 prove via specific biases (loss aversion, present bias, mental accounting, framing effects), while Sentence 8 draws a policy implication.'
+      },
+      {
+        id: 12,
+        level: 'hard',
+        levelLabel: 'Hard Level',
+        sentences: [
+          'Deep-sea hydrothermal vents sustain dense biological communities in complete darkness thousands of meters below the ocean surface.',
+          'Without sunlight, marine organisms in these abyssal zones cannot rely on conventional plant photosynthesis for organic carbon.',
+          'Early oceanographers struggled to explain how giant tube worms and blind shrimp thrived near scalding volcanic fissures.',
+          'Subsequent biochemical sampling revealed that specialized bacteria oxidize hydrogen sulfide dissolved in superheated mineral plumes.',
+          'These microbes convert inorganic chemical energy into carbohydrates that nourish the entire surrounding food web.',
+          'Chemosynthetic bacteria serve as the primary energy foundation for deep-ocean ecosystems independent of solar radiation.',
+          'This discovery overturned long-standing biological assumptions and expanded scientific models for potential extraterrestrial life.'
+        ],
+        correctSentence: 6,
+        reasoning: 'Sentences 1–5 walk through the abyssal environment and biochemical oxidation mechanism inductively before Sentence 6 states the central biological principle, followed by its broader scientific implication in Sentence 7.'
+      },
+      {
+        id: 13,
+        level: 'hard',
+        levelLabel: 'Hard Level',
+        sentences: [
+          'Medieval European cities frequently suffered catastrophic outbreaks of waterborne diseases due to open street drainage.',
+          'During the nineteenth century, civil engineers constructed subterranean brick sewers to divert raw waste away from residential neighborhoods.',
+          'While underground pipes reduced urban cholera epidemics, untreated sewage still degraded downstream river ecosystems.',
+          'Modern wastewater treatment facilities introduced multi-stage biological filtration to break down organic pollutants before discharge.',
+          'More recently, advanced membrane bioreactors have enabled municipalities to purify greywater for industrial and agricultural reuse.',
+          'Nutrient recovery systems within these plants also extract phosphorus and nitrogen to manufacture sustainable crop fertilizers.',
+          'Biogas digesters even capture methane from sludge to power facility turbines cleanly.',
+          'Integrated municipal water infrastructure transforms urban waste streams into vital ecological and energy resources.'
+        ],
+        correctSentence: 8,
+        reasoning: 'Sentences 1–7 trace the historical evolution from open drainage to modern membrane bioreactors, nutrient recovery, and biogas turbines, culminating in the synthesizing thesis at the very end in Sentence 8.'
+      },
+      {
+        id: 14,
+        level: 'hard',
+        levelLabel: 'Hard Level',
+        sentences: [
+          'Standard global maps often distort continental proportions because spherical planetary surfaces cannot flatten onto paper without geometric compromise.',
+          'Cartographic projection choices subtly shape public perceptions of geopolitical scale and geographic significance.',
+          'The widely used Mercator projection preserves compass angles for maritime navigation, yet it dramatically inflates landmasses near the poles.',
+          'Consequently, Greenland appears comparable in size to Africa on classroom wall maps despite Africa being fourteen times larger.',
+          'Alternative equal-area projections, such as the Gall-Peters and Equal Earth models, restore accurate landmass ratios at the expense of angular shape.',
+          'International organizations increasingly adopt equal-area maps in educational publications to counteract spatial misconceptions.',
+          'Every map thus reflects a deliberate mathematical trade-off between navigational utility and proportional accuracy.'
+        ],
+        correctSentence: 2,
+        reasoning: 'Sentence 1 states the geometric constraint of flattening spheres; Sentence 2 introduces the specific controlling idea (how projection choices shape geopolitical perception), which Sentences 3–6 illustrate via the Mercator and equal-area models.'
+      },
+      {
+        id: 15,
+        level: 'hard',
+        levelLabel: 'Hard Level',
+        sentences: [
+          'High-altitude glaciers across the Himalayas store vast volumes of frozen freshwater that feed major Asian river basins.',
+          'Rising regional temperatures have accelerated glacial melt rates, temporarily swelling seasonal river flows during dry summer months.',
+          'As ice reserves shrink past critical thresholds, however, downstream agricultural valleys face severe late-summer water deficits.',
+          'Unstable glacial lakes dammed by loose rock moraines also pose sudden catastrophic flood risks to mountain villages.',
+          'Accelerated Himalayan glacial retreat threatens both long-term agricultural water security and immediate downstream community safety.',
+          'Satellite elevation monitoring and early-warning sensor networks now help local governments track vulnerable lake basins.',
+          'Adaptive irrigation storage remains essential to cushion regional food systems against unpredictable alpine runoff.'
+        ],
+        correctSentence: 5,
+        reasoning: 'Sentences 1–4 unpack the dual mechanisms of late-summer water deficits (Sentence 3) and moraine-dammed lake floods (Sentence 4), which Sentence 5 unifies into a two-part topic sentence before Sentences 6–7 discuss monitoring and adaptation.'
+      }
+    ];
+
+    const MODE_LABELS = {
+      all: 'All Levels (15 Qs)',
+      basic: 'Basic Only (5 Qs)',
+      medium: 'Medium Only (5 Qs)',
+      hard: 'Hard Only (5 Qs)'
+    };
+
+    const LEADERBOARD_CACHE_KEY = 'ts_exercise_leaderboard_v1';
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      screen: 'landing', // 'landing' | 'quiz' | 'results'
+      studentName: '',
+      studentClass: '',
+      mode: 'all',
+      activeQuestions: [],
+      currentIndex: 0,
+      userAnswers: {}, // { [paragraphId]: sentenceNumber }
+      quizActive: false,
+      tabSwitchCount: 0,
+      lastTabEventTime: 0,
+      startTimeMs: 0,
+      elapsedSeconds: 0,
+      timerInterval: null,
+      latestResultId: null,
+      reviewFilter: 'attempted',
+      fontSize: 16,
+      landscapeForced: false,
+      leaderboardEntries: []
+    };
+
+    // =========================================================================
+    // 3. UTILITIES & FIREBASE REAL-TIME LEADERBOARD SYNC
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(message, badgeText = 'NOTICE') {
+      const banner = document.getElementById('toastBanner');
+      const badge = document.getElementById('toastBadge');
+      const text = document.getElementById('toastText');
+      if (!banner || !text) return;
+      badge.textContent = badgeText;
+      text.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3800);
+    }
+
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(LEADERBOARD_CACHE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveLocalCache(entries) {
+      try {
+        localStorage.setItem(LEADERBOARD_CACHE_KEY, JSON.stringify(entries));
+      } catch (_) {}
+    }
+
+    function sortLeaderboard(entries) {
+      return [...entries].sort((a, b) => {
+        if (b.accuracy !== a.accuracy) return b.accuracy - a.accuracy;
+        if (b.score !== a.score) return b.score - a.score;
+        if (a.tabSwitches !== b.tabSwitches) return a.tabSwitches - b.tabSwitches;
+        return a.elapsedSeconds - b.elapsedSeconds;
+      });
+    }
+
+    function updateCloudStatusIndicators(connected, labelText) {
+      isCloudConnected = connected;
+      const landingBadge = document.getElementById('firebaseStatusBadge');
+      const resultsDot = document.getElementById('resultsLiveDot');
+
+      if (landingBadge) {
+        if (connected) {
+          landingBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/25 text-emerald-100 border border-emerald-300/30';
+          landingBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-300"></span><span>${escapeHtml(labelText || 'Cloud Live')}</span>`;
+        } else {
+          landingBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/25 text-amber-100 border border-amber-300/30';
+          landingBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-300"></span><span>${escapeHtml(labelText || 'Local Mode')}</span>`;
+        }
+      }
+
+      if (resultsDot) {
+        if (connected) {
+          resultsDot.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+          resultsDot.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>Live Firestore</span>`;
+        } else {
+          resultsDot.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+          resultsDot.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Offline Cache</span>`;
+        }
+      }
+    }
+
+    function refreshVisibleLeaderboards() {
+      const landingCard = document.getElementById('landingLeaderboardCard');
+      if (landingCard && !landingCard.classList.contains('hidden')) {
+        document.getElementById('landingLeaderboardBody').innerHTML = buildLeaderboardHtml();
+      }
+      if (state.screen === 'results') {
+        document.getElementById('resultsLeaderboardContainer').innerHTML = buildLeaderboardHtml(state.latestResultId);
+      }
+    }
+
+    // Initialize with cached entries first, then subscribe to live Firestore updates
+    state.leaderboardEntries = loadLocalCache();
+
+    if (leaderboardRef) {
+      onSnapshot(
+        leaderboardRef,
+        (snapshot) => {
+          const cloudEntries = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            cloudEntries.push({
+              id: docSnap.id,
+              name: data.name || 'Student',
+              className: data.className || data.studentClass || '',
+              mode: data.mode || 'all',
+              modeLabel: data.modeLabel || MODE_LABELS[data.mode] || 'All Levels',
+              score: Number(data.score ?? 0),
+              total: Number(data.total ?? 15),
+              accuracy: Number(data.accuracy ?? 0),
+              tabSwitches: Number(data.tabSwitches ?? 0),
+              elapsedSeconds: Number(data.elapsedSeconds ?? 0)
+            });
+          });
+
+          state.leaderboardEntries = cloudEntries;
+          saveLocalCache(cloudEntries);
+          updateCloudStatusIndicators(true, 'Live Cloud Sync');
+          refreshVisibleLeaderboards();
+        },
+        (error) => {
+          console.warn('Firestore snapshot listener error:', error);
+          updateCloudStatusIndicators(false, 'Offline / Rules Pending');
+          refreshVisibleLeaderboards();
+        }
+      );
+    } else {
+      updateCloudStatusIndicators(false, 'Local Cache');
+    }
+
+    // =========================================================================
+    // 4. TAB SWITCH & WINDOW DEPARTURE TRACKER (DEBOUNCED)
+    // =========================================================================
+    function recordTabSwitchDeparture() {
+      if (!state.quizActive) return;
+
+      const now = Date.now();
+      // 500ms cooldown prevents double-counting when both visibilitychange and blur fire together
+      if (now - state.lastTabEventTime < 500) return;
+      state.lastTabEventTime = now;
+
+      state.tabSwitchCount += 1;
+      updateHeaderTabSwitchBadge();
+
+      // Prepare warning modal for when student returns
+      const modalCount = document.getElementById('modalTabSwitchCount');
+      const warningOverlay = document.getElementById('tabWarningOverlay');
+      if (modalCount) modalCount.textContent = String(state.tabSwitchCount);
+      if (warningOverlay) warningOverlay.classList.remove('hidden');
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.quizActive) {
+        recordTabSwitchDeparture();
+      }
+    });
+
+    window.addEventListener('blur', () => {
+      if (state.quizActive) {
+        recordTabSwitchDeparture();
+      }
+    });
+
+    document.getElementById('dismissTabWarningBtn').addEventListener('click', () => {
+      document.getElementById('tabWarningOverlay').classList.add('hidden');
+      showToast(`Tab switch #${state.tabSwitchCount} was recorded.`, 'ALERT');
+    });
+
+    function updateHeaderTabSwitchBadge() {
+      const pill = document.getElementById('liveTabCounterPill');
+      const countEl = document.getElementById('headerTabCount');
+      if (!pill || !countEl) return;
+
+      countEl.textContent = String(state.tabSwitchCount);
+      if (state.tabSwitchCount === 0) {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-800 animate-pulse';
+      }
+    }
+
+    // =========================================================================
+    // 5. SCREEN NAVIGATION & QUIZ LIFECYCLE
+    // =========================================================================
+    function switchScreen(targetScreen) {
+      state.screen = targetScreen;
+      document.getElementById('landingView').classList.toggle('hidden', targetScreen !== 'landing');
+      document.getElementById('quizView').classList.toggle('hidden', targetScreen !== 'quiz');
+      document.getElementById('resultsView').classList.toggle('hidden', targetScreen !== 'results');
+
+      const tabPill = document.getElementById('liveTabCounterPill');
+      if (targetScreen === 'landing') {
+        tabPill.classList.add('hidden');
+        tabPill.classList.remove('inline-flex');
+        document.getElementById('headerStudentBadge').textContent = 'Student Assessment • 15 Paragraphs';
+      } else {
+        tabPill.classList.remove('hidden');
+        tabPill.classList.add('inline-flex');
+        updateHeaderTabSwitchBadge();
+        document.getElementById('headerStudentBadge').textContent = `${state.studentName} (${state.studentClass})`;
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuizSession() {
+      if (state.mode === 'all') {
+        state.activeQuestions = [...PARAGRAPHS];
+      } else {
+        state.activeQuestions = PARAGRAPHS.filter((p) => p.level === state.mode);
+      }
+
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.tabSwitchCount = 0;
+      state.lastTabEventTime = 0;
+      state.elapsedSeconds = 0;
+      state.startTimeMs = Date.now();
+      state.quizActive = true;
+
+      clearInterval(state.timerInterval);
+      document.getElementById('quizTimerText').textContent = '00:00';
+      state.timerInterval = setInterval(() => {
+        if (!state.quizActive) return;
+        state.elapsedSeconds = Math.floor((Date.now() - state.startTimeMs) / 1000);
+        document.getElementById('quizTimerText').textContent = formatTime(state.elapsedSeconds);
+      }, 1000);
+
+      switchScreen('quiz');
+      renderQuizQuestion();
+    }
+
+    async function finishQuizSession() {
+      const total = state.activeQuestions.length;
+      const answeredCount = state.activeQuestions.filter((q) => state.userAnswers[q.id] !== undefined).length;
+
+      if (answeredCount < total && !finishQuizSession.confirmedIncomplete) {
+        finishQuizSession.confirmedIncomplete = true;
+        showToast(`You have ${total - answeredCount} unanswered paragraph(s). Tap "Finish & View Results" again to submit anyway.`, 'CHECK');
+        setTimeout(() => {
+          finishQuizSession.confirmedIncomplete = false;
+        }, 5000);
+        return;
+      }
+      finishQuizSession.confirmedIncomplete = false;
+
+      // Stop tracking and timer
+      state.quizActive = false;
+      clearInterval(state.timerInterval);
+      state.elapsedSeconds = Math.max(1, Math.floor((Date.now() - state.startTimeMs) / 1000));
+
+      // Compute Score
+      let correctCount = 0;
+      state.activeQuestions.forEach((q) => {
+        if (state.userAnswers[q.id] === q.correctSentence) {
+          correctCount += 1;
+        }
+      });
+      const accuracy = Math.round((correctCount / total) * 100);
+
+      const syncPill = document.getElementById('syncStatusPill');
+      if (syncPill) {
+        syncPill.textContent = 'Syncing to Cloud...';
+        syncPill.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/30';
+      }
+
+      // Render Results Page immediately so there is zero UI delay
+      state.reviewFilter = 'attempted';
+      renderResultsPage(correctCount, total, accuracy);
+      switchScreen('results');
+
+      // Save entry to Firebase Cloud Firestore (with local fallback)
+      const recordData = {
+        name: state.studentName,
+        className: state.studentClass,
+        studentClass: state.studentClass,
+        mode: state.mode,
+        modeLabel: MODE_LABELS[state.mode],
+        score: correctCount,
+        total: total,
+        accuracy: accuracy,
+        tabSwitches: state.tabSwitchCount,
+        elapsedSeconds: state.elapsedSeconds,
+        timestamp: new Date().toISOString()
+      };
+
+      if (leaderboardRef) {
+        try {
+          const docRef = await addDoc(leaderboardRef, {
+            ...recordData,
+            createdAt: serverTimestamp()
+          });
+          state.latestResultId = docRef.id;
+          if (syncPill) {
+            syncPill.textContent = 'Synced to Firebase';
+            syncPill.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30';
+          }
+          refreshVisibleLeaderboards();
+        } catch (saveError) {
+          console.error('Error saving to Firestore:', saveError);
+          saveEntryToLocalFallback(recordData, syncPill);
+        }
+      } else {
+        saveEntryToLocalFallback(recordData, syncPill);
+      }
+    }
+
+    function saveEntryToLocalFallback(recordData, syncPill) {
+      const localId = `local_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      state.latestResultId = localId;
+      const updated = [...state.leaderboardEntries, { id: localId, ...recordData }];
+      state.leaderboardEntries = updated;
+      saveLocalCache(updated);
+      if (syncPill) {
+        syncPill.textContent = 'Saved Locally (Offline)';
+        syncPill.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/30';
+      }
+      refreshVisibleLeaderboards();
+      showToast('Score saved locally. Check Firestore connection or rules to sync online.', 'OFFLINE');
+    }
+
+    // =========================================================================
+    // 6. RENDERING: LANDING PAGE & LEADERBOARD
+    // =========================================================================
+    document.querySelectorAll('input[name="quizMode"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        state.mode = radio.value;
+        document.querySelectorAll('.mode-option').forEach((lbl) => {
+          const input = lbl.querySelector('input[type="radio"]');
+          if (input.checked) {
+            lbl.className = 'mode-option cursor-pointer flex items-center justify-between p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 transition';
+          } else {
+            lbl.className = 'mode-option cursor-pointer flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition';
+          }
+        });
+      });
+    });
+
+    document.getElementById('startForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById('studentNameInput').value.trim();
+      const classVal = document.getElementById('studentClassInput').value.trim();
+      const nameErr = document.getElementById('nameErrorMsg');
+      const classErr = document.getElementById('classErrorMsg');
+
+      let valid = true;
+      if (!nameVal) {
+        nameErr.classList.remove('hidden');
+        valid = false;
+      } else {
+        nameErr.classList.add('hidden');
+      }
+
+      if (!classVal) {
+        classErr.classList.remove('hidden');
+        valid = false;
+      } else {
+        classErr.classList.add('hidden');
+      }
+
+      if (!valid) {
+        showToast('Please fill in both your Full Name and Class before starting.', 'REQUIRED');
+        return;
+      }
+
+      state.studentName = nameVal;
+      state.studentClass = classVal;
+      const checkedMode = document.querySelector('input[name="quizMode"]:checked');
+      state.mode = checkedMode ? checkedMode.value : 'all';
+
+      startQuizSession();
+    });
+
+    function buildLeaderboardHtml(highlightId = null) {
+      const sorted = sortLeaderboard(state.leaderboardEntries);
+      if (sorted.length === 0) {
+        return `
+          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            No scores recorded yet. Complete the exercise to appear on the live class leaderboard!
+          </div>
+        `;
+      }
+
+      const rows = sorted.map((item, idx) => {
+        const rank = idx + 1;
+        let rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">#${rank}</span>`;
+        if (rank === 1) {
+          rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950 shadow-sm">#1</span>`;
+        } else if (rank === 2) {
+          rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold bg-slate-300 text-slate-900">#2</span>`;
+        } else if (rank === 3) {
+          rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold bg-amber-700 text-white">#3</span>`;
+        }
+
+        const isCurrent = highlightId && item.id === highlightId;
+        const rowHighlight = isCurrent
+          ? 'bg-indigo-50/90 dark:bg-indigo-950/60 border-indigo-300 dark:border-indigo-700'
+          : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800';
+
+        const tabBadgeClass = item.tabSwitches === 0
+          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+          : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+
+        const displayClass = item.className || item.studentClass || '';
+
+        return `
+          <div class="p-3 sm:p-3.5 rounded-2xl border ${rowHighlight} flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              ${rankBadge}
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(item.name)}</span>
+                  ${isCurrent ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-600 text-white">YOU</span>' : ''}
+                </div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  ${escapeHtml(displayClass)} &bull; ${escapeHtml(item.modeLabel)}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+              <div class="text-right">
+                <div class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400">
+                  ${item.score}/${item.total} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">(${item.accuracy}%)</span>
+                </div>
+                <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  Time: ${formatTime(item.elapsedSeconds)}
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold ${tabBadgeClass}">
+                ${item.tabSwitches} Tab ${item.tabSwitches === 1 ? 'Switch' : 'Switches'}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `<div class="space-y-2.5">${rows}</div>`;
+    }
+
+    document.getElementById('viewLandingLeaderboardBtn').addEventListener('click', () => {
+      const card = document.getElementById('landingLeaderboardCard');
+      document.getElementById('landingLeaderboardBody').innerHTML = buildLeaderboardHtml();
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('closeLandingLeaderboardBtn').addEventListener('click', () => {
+      document.getElementById('landingLeaderboardCard').classList.add('hidden');
+    });
+
+    // =========================================================================
+    // 7. RENDERING: ACTIVE QUIZ QUESTION
+    // =========================================================================
+    function renderQuizQuestion() {
+      const total = state.activeQuestions.length;
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+
+      const selectedSentence = state.userAnswers[q.id];
+      const answeredCount = state.activeQuestions.filter((item) => state.userAnswers[item.id] !== undefined).length;
+
+      // Update Header Progress
+      const levelBadge = document.getElementById('quizLevelPill');
+      levelBadge.textContent = q.levelLabel;
+      if (q.level === 'basic') {
+        levelBadge.className = 'px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+      } else if (q.level === 'medium') {
+        levelBadge.className = 'px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+      } else {
+        levelBadge.className = 'px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+      }
+
+      document.getElementById('quizProgressText').textContent = `Question ${state.currentIndex + 1} of ${total}`;
+      document.getElementById('answeredCountText').textContent = `${answeredCount}/${total}`;
+      document.getElementById('quizProgressBar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      // Render Question Navigator Pills
+      const navPills = document.getElementById('questionNavPills');
+      navPills.innerHTML = state.activeQuestions.map((item, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = state.userAnswers[item.id] !== undefined;
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        if (isCurrent) {
+          cls = 'bg-indigo-600 text-white border-indigo-600 shadow-sm';
+        } else if (isAnswered) {
+          cls = 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-200 border-indigo-300 dark:border-indigo-700';
+        }
+        return `
+          <button type="button" data-jump-index="${idx}"
+                  class="min-w-[2.25rem] h-8 px-2 rounded-lg text-xs font-extrabold border ${cls} shrink-0 transition">
+            ${item.id}
+          </button>
+        `;
+      }).join('');
+
+      // Render Paragraph Heading & Clickable Sentences
+      document.getElementById('quizParagraphHeading').textContent = `Paragraph ${q.id}`;
+      document.getElementById('quizSentenceCountBadge').textContent = `${q.sentences.length} Sentences`;
+
+      const paragraphHtml = q.sentences.map((text, idx) => {
+        const sNum = idx + 1;
+        const isSelected = selectedSentence === sNum;
+        return `<span data-pick-sentence="${sNum}" role="button" tabindex="0" class="sentence-span ${isSelected ? 'sentence-selected' : ''}"><strong class="inline-flex items-center justify-center text-xs font-bold px-1.5 py-0.5 mr-1 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950/90 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70 select-none">(${sNum})</strong>${escapeHtml(text)}</span>`;
+      }).join(' ');
+      document.getElementById('quizParagraphText').innerHTML = paragraphHtml;
+
+      // Render Sentence Choice Buttons
+      const choiceGrid = document.getElementById('sentenceChoiceGrid');
+      choiceGrid.innerHTML = q.sentences.map((_, idx) => {
+        const sNum = idx + 1;
+        const isSelected = selectedSentence === sNum;
+        const btnCls = isSelected
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-md ring-2 ring-indigo-400/50'
+          : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/60';
+        return `
+          <button type="button" data-pick-sentence="${sNum}"
+                  class="py-3 px-2 rounded-xl text-sm font-extrabold border ${btnCls} active:scale-95 transition">
+            (${sNum})
+          </button>
+        `;
+      }).join('');
+
+      // Update Selected Sentence Preview Box
+      const previewBox = document.getElementById('selectedPreviewBox');
+      if (selectedSentence !== undefined) {
+        previewBox.innerHTML = `
+          <div>
+            <span class="font-extrabold text-indigo-600 dark:text-indigo-400">Selected Sentence (${selectedSentence}):</span>
+            <span class="ml-1">"${escapeHtml(q.sentences[selectedSentence - 1])}"</span>
+          </div>
+        `;
+      } else {
+        previewBox.textContent = 'No sentence selected yet. Tap a sentence number above or tap a sentence in the paragraph.';
+      }
+
+      // Update Prev / Next / Finish Buttons
+      const prevBtn = document.getElementById('prevQuestionBtn');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      const finishBtn = document.getElementById('finishQuizBtn');
+      const earlySubmitBtn = document.getElementById('earlySubmitBtn');
+
+      prevBtn.disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === total - 1;
+      nextBtn.classList.toggle('hidden', isLast);
+      finishBtn.classList.toggle('hidden', !isLast);
+
+      earlySubmitBtn.classList.toggle('hidden', isLast || answeredCount < total);
+    }
+
+    // Delegated Clicks inside Quiz View
+    document.getElementById('quizView').addEventListener('click', (e) => {
+      const sentenceTarget = e.target.closest('[data-pick-sentence]');
+      if (sentenceTarget) {
+        const sNum = Number(sentenceTarget.dataset.pickSentence);
+        const currentQ = state.activeQuestions[state.currentIndex];
+        if (currentQ) {
+          state.userAnswers[currentQ.id] = sNum;
+          renderQuizQuestion();
+        }
+        return;
+      }
+
+      const jumpTarget = e.target.closest('[data-jump-index]');
+      if (jumpTarget) {
+        state.currentIndex = Number(jumpTarget.dataset.jumpIndex);
+        renderQuizQuestion();
+      }
+    });
+
+    // Keyboard activation for clickable sentences in Quiz View
+    document.getElementById('quizParagraphText').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const target = e.target.closest('[data-pick-sentence]');
+        if (target) {
+          e.preventDefault();
+          target.click();
+        }
+      }
+    });
+
+    document.getElementById('prevQuestionBtn').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuizQuestion();
+      }
+    });
+
+    document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderQuizQuestion();
+      }
+    });
+
+    document.getElementById('finishQuizBtn').addEventListener('click', finishQuizSession);
+    document.getElementById('earlySubmitBtn').addEventListener('click', finishQuizSession);
+
+    // =========================================================================
+    // 8. RENDERING: FINAL RESULTS PAGE (SUMMARY, LEADERBOARD, KEY & RESTART)
+    // =========================================================================
+    function renderResultsPage(correctCount, total, accuracy) {
+      document.getElementById('resStudentName').textContent = state.studentName;
+      document.getElementById('resStudentMeta').textContent = `Class: ${state.studentClass} • Mode: ${MODE_LABELS[state.mode]}`;
+      document.getElementById('resScoreValue').textContent = `${correctCount} / ${total}`;
+      document.getElementById('resAccuracyValue').textContent = `${accuracy}%`;
+      document.getElementById('resTimeValue').textContent = formatTime(state.elapsedSeconds);
+      document.getElementById('resTabCountNumeric').textContent = String(state.tabSwitchCount);
+
+      // Prominent Tab Switch Indicator Badge
+      const tabBadge = document.getElementById('resTabSwitchBadge');
+      const tabText = document.getElementById('resTabSwitchText');
+      tabText.textContent = `${state.tabSwitchCount} Tab ${state.tabSwitchCount === 1 ? 'Switch' : 'Switches'}`;
+
+      if (state.tabSwitchCount === 0) {
+        tabBadge.className = 'self-start sm:self-center px-4 py-3 rounded-2xl border flex items-center gap-3 bg-emerald-950/80 border-emerald-500/60 text-emerald-200';
+      } else {
+        tabBadge.className = 'self-start sm:self-center px-4 py-3 rounded-2xl border flex items-center gap-3 bg-rose-950/80 border-rose-500/70 text-rose-200';
+      }
+
+      // Render Leaderboard
+      document.getElementById('resultsLeaderboardContainer').innerHTML = buildLeaderboardHtml(state.latestResultId);
+
+      // Render Answer Key & Reasoning
+      renderResultsReviewList();
+    }
+
+    function renderResultsReviewList() {
+      const container = document.getElementById('resultsReviewList');
+      let itemsToShow = [];
+
+      if (state.reviewFilter === 'all') {
+        itemsToShow = [...PARAGRAPHS];
+      } else if (state.reviewFilter === 'missed') {
+        itemsToShow = state.activeQuestions.filter((q) => state.userAnswers[q.id] !== q.correctSentence);
+      } else {
+        itemsToShow = [...state.activeQuestions];
+      }
+
+      if (itemsToShow.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-center text-sm font-bold text-emerald-800 dark:text-emerald-200">
+            Perfect score on this set! Zero missed paragraphs.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = itemsToShow.map((q) => {
+        const userChoice = state.userAnswers[q.id];
+        const wasAttempted = userChoice !== undefined;
+        const isCorrect = wasAttempted && userChoice === q.correctSentence;
+
+        let statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Reference</span>`;
+        if (wasAttempted) {
+          statusBadge = isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Correct (Selected Sentence ${userChoice})</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">Incorrect (Selected Sentence ${userChoice})</span>`;
+        } else if (state.activeQuestions.some((aq) => aq.id === q.id)) {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Unanswered</span>`;
+        }
+
+        const sentencesHtml = q.sentences.map((text, idx) => {
+          const sNum = idx + 1;
+          let cls = '';
+          if (sNum === q.correctSentence) {
+            cls = 'sentence-correct-review font-medium';
+          } else if (wasAttempted && sNum === userChoice && !isCorrect) {
+            cls = 'sentence-wrong-review';
+          }
+          return `<span class="rounded px-1 py-0.5 ${cls}"><strong class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mr-1">(${sNum})</strong>${escapeHtml(text)}</span>`;
+        }).join(' ');
+
+        return `
+          <article class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm sm:text-base font-extrabold text-indigo-600 dark:text-indigo-400">Paragraph ${q.id}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${q.levelLabel}</span>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <p class="paragraph-body text-slate-800 dark:text-slate-100">
+              ${sentencesHtml}
+            </p>
+
+            <div class="p-3.5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-xs sm:text-sm space-y-1">
+              <div class="font-extrabold text-emerald-900 dark:text-emerald-200">
+                Key Answer: Sentence ${q.correctSentence}
+              </div>
+              <p class="text-emerald-950/90 dark:text-emerald-100/90 leading-relaxed">
+                <strong>Reasoning:</strong> ${escapeHtml(q.reasoning)}
+              </p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Review Filter Buttons
+    document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.dataset.reviewFilter;
+        document.querySelectorAll('.review-filter-btn').forEach((b) => {
+          const active = b.dataset.reviewFilter === state.reviewFilter;
+          b.className = active
+            ? 'review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition'
+            : 'review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
+        });
+        renderResultsReviewList();
+      });
+    });
+
+    // Restart Buttons on Results Page
+    document.getElementById('restartSameStudentBtn').addEventListener('click', () => {
+      showToast(`Restarting exercise for ${state.studentName}...`, 'RESTART');
+      startQuizSession();
+    });
+
+    document.getElementById('newStudentBtn').addEventListener('click', () => {
+      state.quizActive = false;
+      clearInterval(state.timerInterval);
+      state.userAnswers = {};
+      state.tabSwitchCount = 0;
+      document.getElementById('studentNameInput').value = '';
+      document.getElementById('studentClassInput').value = '';
+      document.getElementById('landingLeaderboardCard').classList.add('hidden');
+      switchScreen('landing');
+    });
+
+    // Clear Leaderboard Modal Handlers
+    document.getElementById('clearLeaderboardBtn').addEventListener('click', () => {
+      document.getElementById('clearConfirmOverlay').classList.remove('hidden');
+    });
+
+    document.getElementById('cancelClearBtn').addEventListener('click', () => {
+      document.getElementById('clearConfirmOverlay').classList.add('hidden');
+    });
+
+    document.getElementById('confirmClearBtn').addEventListener('click', async () => {
+      document.getElementById('clearConfirmOverlay').classList.add('hidden');
+      saveLocalCache([]);
+
+      if (leaderboardRef && db) {
+        try {
+          const snap = await getDocs(leaderboardRef);
+          const deletions = [];
+          snap.forEach((docItem) => {
+            deletions.push(deleteDoc(doc(db, 'leaderboard', docItem.id)));
+          });
+          await Promise.all(deletions);
+          state.leaderboardEntries = [];
+          refreshVisibleLeaderboards();
+          showToast('Cloud leaderboard records cleared.', 'CLEARED');
+        } catch (err) {
+          console.warn('Firestore delete blocked by security rules:', err);
+          showToast('Cloud rules block student deletions. Clear entries in Firebase Console → Firestore Database.', 'PROTECTED');
+        }
+      } else {
+        state.leaderboardEntries = [];
+        refreshVisibleLeaderboards();
+        showToast('Local leaderboard records have been cleared.', 'CLEARED');
+      }
+    });
+
+    // =========================================================================
+    // 9. UTILITY CONTROLS (FONT SIZE, FULL SCREEN, LANDSCAPE, DARK/LIGHT THEME)
+    // =========================================================================
+    function applyFontSize(size) {
+      state.fontSize = Math.min(22, Math.max(13, size));
+      document.documentElement.style.setProperty('--reader-font-size', `${state.fontSize}px`);
+      document.getElementById('fontSizeLabel').textContent = `${state.fontSize}px`;
+    }
+    document.getElementById('fontDecBtn').addEventListener('click', () => applyFontSize(state.fontSize - 1));
+    document.getElementById('fontIncBtn').addEventListener('click', () => applyFontSize(state.fontSize + 1));
+
+    // Full Screen Toggle
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const fullscreenBtnLabel = document.getElementById('fullscreenBtnLabel');
+    const fsExpandIcon = document.getElementById('fsExpandIcon');
+    const fsCompressIcon = document.getElementById('fsCompressIcon');
+
+    function isCurrentlyFullscreen() {
+      return Boolean(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement
+      );
+    }
+
+    function syncFullscreenUI() {
+      const active = isCurrentlyFullscreen();
+      fullscreenBtn.setAttribute('aria-pressed', String(active));
+      fullscreenBtnLabel.textContent = active ? 'Exit Full' : 'Full Screen';
+      fsExpandIcon.classList.toggle('hidden', active);
+      fsCompressIcon.classList.toggle('hidden', !active);
+    }
+
+    fullscreenBtn.addEventListener('click', async () => {
+      const el = document.documentElement;
+      try {
+        if (isCurrentlyFullscreen()) {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+        } else {
+          if (el.requestFullscreen) await el.requestFullscreen();
+          else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+          else showToast('Full screen is restricted by this preview frame.', 'INFO');
+        }
+      } catch (_) {
+        showToast('Full screen is blocked by iframe permissions; using maximized layout.', 'INFO');
+      }
+      syncFullscreenUI();
+    });
+
+    document.addEventListener('fullscreenchange', syncFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+
+    // Landscape Mode Toggle
+    const landscapeBtn = document.getElementById('landscapeBtn');
+    const landscapeBtnLabel = document.getElementById('landscapeBtnLabel');
+
+    function updateLandscapeUI(isActive) {
+      state.landscapeForced = isActive;
+      document.body.classList.toggle('force-landscape-view', isActive);
+      landscapeBtn.setAttribute('aria-pressed', String(isActive));
+
+      if (isActive) {
+        landscapeBtn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+        landscapeBtn.classList.add('bg-indigo-100', 'dark:bg-indigo-950', 'text-indigo-800', 'dark:text-indigo-200', 'border-indigo-300', 'dark:border-indigo-700');
+        landscapeBtnLabel.textContent = 'Landscape On';
+      } else {
+        landscapeBtn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+        landscapeBtn.classList.remove('bg-indigo-100', 'dark:bg-indigo-950', 'text-indigo-800', 'dark:text-indigo-200', 'border-indigo-300', 'dark:border-indigo-700');
+        landscapeBtnLabel.textContent = 'Landscape';
+      }
+    }
+
+    landscapeBtn.addEventListener('click', async () => {
+      const nextState = !state.landscapeForced;
+      updateLandscapeUI(nextState);
+
+      if (nextState) {
+        if (!isCurrentlyFullscreen() && document.documentElement.requestFullscreen) {
+          try { await document.documentElement.requestFullscreen(); } catch (_) {}
+        }
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          try {
+            await screen.orientation.lock('landscape');
+            showToast('Locked to Landscape orientation with split-screen layout.', 'LANDSCAPE');
+          } catch (_) {
+            showToast('Landscape Split-View enabled. Rotate your phone horizontally for wide view.', 'LANDSCAPE');
+          }
+        } else {
+          showToast('Landscape Split-View enabled. Rotate your phone horizontally for wide view.', 'LANDSCAPE');
+        }
+      } else {
+        if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+          try { screen.orientation.unlock(); } catch (_) {}
+        }
+        showToast('Returned to standard responsive layout.', 'LAYOUT');
+      }
+    });
+
+    // Dark / Light Mode Toggle
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function setDarkTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+    }
+
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setDarkTheme(true);
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      setDarkTheme(!document.documentElement.classList.contains('dark'));
+    });
+  </script>
+</body>
+</html>
